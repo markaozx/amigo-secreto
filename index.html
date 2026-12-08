@@ -143,13 +143,13 @@ aside{display:grid;gap:16px}
       <h3>Como funciona</h3>
       <ol>
         <li>Cada um entra com o próprio nome e cria uma senha. Ninguém precisa de conta.</li>
-        <li>O organizador sorteia aqui (cada pessoa abre só o próprio envelope, criptografado com a senha dela) ou cada um informa quem tirou.</li>
+        <li>Na aba <b>Quem eu tirei</b>, cada um escolhe quem tirou no sorteio. Fica criptografado com a senha da pessoa.</li>
         <li><b>Quem eu tirei:</b> você fala com a pessoa como Amigo secreto e atualiza a entrega.</li>
         <li><b>Meu amigo secreto:</b> você conversa com quem te tirou, sem saber quem é.</li>
         <li><b>Mural:</b> recados anônimos para todo mundo.</li>
-        <li>Nas conversas anônimas, a IA reescreve seu texto num tom padrão. Você revisa, edita ou pede outra versão antes de enviar.</li>
+        <li>Antes de enviar, a IA reescreve seu texto num tom padrão. Você revisa, edita ou pede outra versão.</li>
       </ol>
-      <p class="muted small">Mensagens anônimas não guardam quem escreveu, e nem o dono do projeto vê o sorteio. Ainda dá para chutar pelo horário. É um jogo de confiança entre amigos.</p>
+      <p class="muted small">Mensagens anônimas não guardam quem escreveu, e nem o dono do projeto vê quem tirou quem. Ainda dá para chutar pelo horário. É um jogo de confiança entre amigos.</p>
     </section>
   </aside>
 </main>
@@ -238,13 +238,11 @@ const isMine=(m,tab)=>tab==='alvo'?m.side==='santa':tab==='amigo'?m.side==='me':
 const unread=tab=>threadMsgs(tab).filter(m=>m.t>(S.seen[tab]||0)&&!isMine(m,tab)).length;
 
 async function resolveAlvo(){
-  const c=S.config,m=S.members[me()];
-  if(!c?.mode||!m){S.alvo=null;S.alvoErr='';memo='';return}
-  const ct=c.mode==='manual'?m.alvo:(c.drawn&&c.cipher?.[me()]);
+  const ct=S.members[me()]?.alvo;
   if(!ct){S.alvo=null;S.alvoErr='';memo='';return}
   if(memo===ct)return;
   try{S.alvo=await abrir(ct);S.alvoErr='';memo=ct}
-  catch(e){S.alvo=null;S.alvoErr='Não consegui abrir seu envelope do sorteio. Peça para o organizador refazer o sorteio.'}
+  catch(e){S.alvo=null;S.alvoErr='Não consegui ler quem você tirou. Escolha de novo abaixo.'}
 }
 function render(){const n=++rq;resolveAlvo().then(()=>{if(n===rq)paint()})}
 function paint(){
@@ -267,7 +265,7 @@ function renderGate(){
     g.dataset.v=key;
     g.innerHTML=`<h2>Quem é você?</h2>
       ${ms.length?`<div class="seg"><button type="button" data-gm="novo" aria-pressed="${S.gmode==='novo'}">Primeira vez</button><button type="button" data-gm="volta" aria-pressed="${S.gmode==='volta'}">Já entrei antes</button></div>`:''}
-      ${S.gmode==='novo'?`<p class="muted">Use o nome que a turma conhece e crie uma senha só para isso (mínimo 6 caracteres). Ela abre seu envelope do sorteio e deixa você entrar de outro celular. Não dá para recuperar.</p>
+      ${S.gmode==='novo'?`<p class="muted">Use o nome que a turma conhece e crie uma senha só para isso (mínimo 6 caracteres). Ela guarda em segredo quem você tirou e deixa você entrar de outro celular. Não dá para recuperar.</p>
       <form id="join" class="col"><input id="jn" maxlength="24" placeholder="Seu nome ou apelido" autocomplete="nickname" required aria-label="Seu nome" value="${esc(lembra)}">
       <input id="js" type="password" minlength="6" placeholder="Crie uma senha" autocomplete="new-password" required aria-label="Senha"><button class="btn">Entrar</button></form>`
       :`<p class="muted">Escolha seu nome e digite a senha que você criou.</p>
@@ -288,22 +286,17 @@ function renderHead(){
   headPending=false;let h='';
   if(tab==='alvo'&&S.alvo){
     const nm=esc(nome(S.alvo)),g=S.gifts[S.alvo]||{status:'nada',nota:''};
-    h=`<h2>Você tirou ${nm}</h2><p>Aqui você é o Amigo secreto: ${nm} vê suas mensagens, mas não quem você é.${c?.mode==='manual'?' <button class="link" data-act="trocarAlvo">Trocar</button>':''}</p>
+    h=`<h2>Você tirou ${nm}</h2><p>Aqui você é o Amigo secreto: ${nm} vê suas mensagens, mas não quem você é. <button class="link" data-act="trocarAlvo">Trocar</button></p>
     <details class="gift"${S.giftOpen?' open':''}><summary>Entrega do presente: ${chip(g.status)}</summary>
       <div class="steps">${['comprado','caminho','entregue'].map(k=>`<button class="step" data-st="${k}" aria-pressed="${g.status===k}">${ST[k][0]}</button>`).join('')}</div>
       <form id="giftf" class="row"><input id="gnote" maxlength="200" placeholder="Código de rastreio, link ou recado (opcional)" value="${esc(g.nota||'')}" aria-label="Informação da entrega"><button class="btn ghost">Enviar info</button></form>
       ${g.by?'<p class="muted small" style="margin:8px 0 0">Você já se revelou.</p>':'<button class="link" data-act="revelar">Revelar que sou eu</button>'}
     </details>`;
   }else if(tab==='alvo'){
-    if(S.alvoErr)h=`<h2>Ops, envelope travado</h2><p>${esc(S.alvoErr)}</p>`;
-    else if(!c?.mode)h=`<h2>Ainda não tem sorteio</h2><p>${isAdmin()?'Escolha como vai ser o sorteio no painel Organização.':'Esperando o organizador escolher como vai ser o sorteio.'}</p>`;
-    else if(c.mode==='manual'){
-      const op=Object.values(S.members).filter(m=>m.mid!==me()).sort((a,b)=>a.name.localeCompare(b.name));
-      h=`<h2>Quem você tirou?</h2><p>Fica guardado criptografado com a sua senha. Os outros não veem.</p>
-      <form id="pick" class="row" style="margin-top:10px"><select id="psel" aria-label="Quem você tirou"><option value="">Escolha…</option>${op.map(m=>`<option value="${esc(m.mid)}">${esc(m.name)}</option>`).join('')}</select><button class="btn">Confirmar</button></form>
-      ${n<ESPERADO?`<p class="muted small" style="margin:8px 0 0">Não achou o nome? A pessoa precisa entrar na página primeiro (${n} de ${ESPERADO}).</p>`:''}`;
-    }else if(!c.drawn)h=`<h2>Sorteio ainda não foi feito</h2><p>${n} de ${ESPERADO} já entraram. Quando todos estiverem aqui, o organizador sorteia e cada um descobre quem tirou só aqui, em segredo.</p>`;
-    else h=`<h2>Você entrou depois do sorteio</h2><p>Peça para o organizador refazer o sorteio para te incluir.</p>`;
+    const op=Object.values(S.members).filter(m=>m.mid!==me()).sort((a,b)=>a.name.localeCompare(b.name));
+    h=`<h2>Quem você tirou?</h2><p>${S.alvoErr?esc(S.alvoErr):'Escolha a pessoa que você tirou no sorteio. Fica guardado criptografado com a sua senha; os outros não veem.'}</p>
+    <form id="pick" class="row" style="margin-top:10px"><select id="psel" aria-label="Quem você tirou"><option value="">Escolha…</option>${op.map(m=>`<option value="${esc(m.mid)}">${esc(m.name)}</option>`).join('')}</select><button class="btn">Confirmar</button></form>
+    ${n<ESPERADO?`<p class="muted small" style="margin:8px 0 0">Não achou o nome? A pessoa precisa entrar na página primeiro (${n} de ${ESPERADO}).</p>`:''}`;
   }else if(tab==='amigo'){
     const g=S.gifts[me()];
     h=`<h2>Seu amigo secreto</h2><p>Ele sabe que é você; você não sabe quem é ele. Pergunte, dê dicas ou combine a entrega.</p>
@@ -333,14 +326,14 @@ function renderList(){
   if(last>(S.seen[tab]||0)){S.seen[tab]=last;ls.set('seen',S.seen)}
 }
 
-const canStd=()=>!iaOff&&S.tab!=='amigo';
+const canStd=()=>!iaOff;
 const useStd=()=>canStd()&&$('#std').checked;
 function renderComposer(){
   const t=$('#txt'),dis=S.tab==='alvo'&&!S.alvo;
   t.disabled=$('#send').disabled=dis;
   $('#stdl').hidden=!canStd()||dis;
   $('#send').textContent=useStd()?'Padronizar':'Enviar';
-  t.placeholder=S.tab==='alvo'?(S.alvo?`Mensagem anônima para ${nome(S.alvo)}`:'Espere o sorteio para conversar'):S.tab==='amigo'?'Mensagem para o seu amigo secreto':'Recado anônimo para a turma';
+  t.placeholder=S.tab==='alvo'?(S.alvo?`Mensagem anônima para ${nome(S.alvo)}`:'Escolha acima quem você tirou para conversar'):S.tab==='amigo'?'Mensagem para o seu amigo secreto':'Recado anônimo para a turma';
 }
 
 function renderBoard(){
@@ -352,22 +345,15 @@ function renderBoard(){
 }
 
 function renderAdmin(){
-  const A=$('#admin'),show=isAdmin()||semAdmin();A.hidden=!show;if(!show)return;
+  const A=$('#admin'),others=Object.values(S.members).filter(m=>m.mid!==me());
+  const show=(isAdmin()&&others.length>0)||semAdmin();A.hidden=!show;if(!show)return;
   if(!isAdmin()){$('#adm').innerHTML='<p>Ninguém está organizando agora.</p><button class="btn ghost" data-act="assumir">Assumir a organização</button>';return}
-  const c=S.config,ms=Object.values(S.members),n=ms.length;let h='';
-  if(!c?.mode)h=`<p>Como vai ser o sorteio?</p><div class="col"><button class="btn" data-act="modeApp">Sortear aqui no app</button><button class="btn ghost" data-act="modeManual">Já sorteamos fora</button></div>`;
-  else if(c.mode==='manual')h=`<p>Sorteio feito fora: cada um informa quem tirou na aba “Quem eu tirei”, criptografado com a própria senha.</p><button class="link" data-act="modeApp">Mudar para sorteio no app</button>`;
-  else if(!c.drawn)h=`<p><b>${n} de ${ESPERADO}</b> já entraram. Sorteie quando todos estiverem aqui. Ninguém, nem você, vê o resultado dos outros.</p>
-    <div class="col"><button class="btn" data-act="sortear"${n<3?' disabled':''}>Sortear agora</button><button class="link" data-act="modeManual">Já sorteamos fora</button></div>`;
-  else{const fora=ms.filter(m=>!c.cipher?.[m.mid]).map(m=>m.name);
-    h=`<p>Sorteio feito em ${hora(c.t)} com ${Number(c.n)||0} pessoas.${fora.length?` Entraram depois: ${esc(fora.join(', '))}.`:''}</p><button class="btn ghost" data-act="refazer">Refazer sorteio</button>`}
-  const others=ms.filter(m=>m.mid!==me());
-  if(others.length)h+=`<details style="margin-top:8px"><summary>Tirar alguém da lista</summary>${others.map(m=>`<div><button class="link" data-act="rm" data-uid="${esc(m.mid)}">Tirar ${esc(m.name)}</button></div>`).join('')}</details>`;
-  $('#adm').innerHTML=h;
+  $('#adm').innerHTML=`<p class="muted small">Se alguém entrar com nome errado ou duplicado, tire da lista e peça para entrar de novo.</p>
+    <details><summary>Tirar alguém da lista</summary>${others.map(m=>`<div><button class="link" data-act="rm" data-uid="${esc(m.mid)}">Tirar ${esc(m.name)}</button></div>`).join('')}</details>`;
 }
 
 // ---------- ações ----------
-const salvarCfg=p=>setDoc(doc(db,'config','main'),{admin:p.admin??S.config?.admin??me(),mode:p.mode??null,drawn:!!p.drawn,cipher:p.cipher||{},n:p.n||0,t:Date.now()});
+const salvarCfg=p=>setDoc(doc(db,'config','main'),{admin:p.admin??S.config?.admin??me(),t:Date.now()});
 
 async function criar(n,senha){
   n=limpa(n);
@@ -380,7 +366,7 @@ async function criar(n,senha){
   const mid=rid();
   await setDoc(doc(db,'members',mid),{mid,name:n,pub,wrap:{salt:b64(salt),iv:b64(iv),ct:b64(ct)},alvo:'',t:Date.now()});
   salvarSess({mid,priv:privJ});
-  runTransaction(db,async tx=>{const ref=doc(db,'config','main');const s=await tx.get(ref);if(!s.exists())tx.set(ref,{admin:mid,mode:null,drawn:false,cipher:{},n:0,t:Date.now()})}).catch(()=>{});
+  runTransaction(db,async tx=>{const ref=doc(db,'config','main');const s=await tx.get(ref);if(!s.exists())tx.set(ref,{admin:mid,t:Date.now()})}).catch(()=>{});
 }
 async function voltar(mid,senha){
   const m=S.members[mid];if(!m)throw new Error('escolha seu nome');
@@ -388,17 +374,6 @@ async function voltar(mid,senha){
   try{const w=m.wrap;privJ=JSON.parse(dec.decode(await subtle.decrypt({name:'AES-GCM',iv:unb64(w.iv)},await kdf(senha,unb64(w.salt)),unb64(w.ct))))}
   catch(e){throw new Error('senha errada')}
   salvarSess({mid,priv:privJ});
-}
-
-async function sortear(){
-  const ids=Object.values(S.members).sort((a,b)=>a.t-b.t).map(m=>m.mid);
-  if(ids.length<3)throw new Error('precisa de pelo menos 3 pessoas');
-  const a=ids.slice(),r=new Uint32Array(1);
-  for(let i=a.length-1;i>0;i--){crypto.getRandomValues(r);const j=Math.floor(r[0]/2**32*i);[a[i],a[j]]=[a[j],a[i]]}
-  const cipher={};
-  for(let k=0;k<ids.length;k++)cipher[ids[k]]=await fechar(S.members[ids[k]].pub,a[k]);
-  await salvarCfg({mode:'app',drawn:true,cipher,n:ids.length});
-  toast('Sorteio feito! Cada um já pode ver quem tirou.');
 }
 
 async function enviar(text){
@@ -422,7 +397,9 @@ function prevBusy(on){$('#ptxt').readOnly=on;$('#pretry').disabled=$('#psend').d
 async function padronizar(anterior){
   const pt=$('#ptxt'),st=$('#pst'),my=ctl={};
   $('#prev').hidden=false;pt.value='';pt.placeholder='Reescrevendo…';st.textContent='Reescrevendo em tom neutro…';prevBusy(true);
-  const ctx=S.tab==='alvo'?`uma mensagem anônima que um amigo secreto vai mandar para ${nome(S.alvo)}`:'um recado anônimo no mural de um grupo de amigo secreto';
+  const ctx=S.tab==='alvo'?`uma mensagem anônima que um amigo secreto vai mandar para ${nome(S.alvo)}`
+    :S.tab==='amigo'?'uma mensagem que uma pessoa vai mandar para o próprio amigo secreto, que ela não sabe quem é'
+    :'um recado anônimo no mural de um grupo de amigo secreto';
   const prompt=`Você padroniza mensagens de um amigo secreto entre amigos, para que ninguém reconheça quem escreveu pelo jeito de escrever.
 Reescreva ${ctx}.
 Regras:
@@ -484,11 +461,7 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.act,uid=b.dataset.uid;
   try{
     if(b.dataset.st){const k=b.dataset.st;if((S.gifts[S.alvo]?.status)!==k)await setGift('santa',{status:k},k)}
-    else if(a==='modeApp')await salvarCfg({mode:'app'});
-    else if(a==='modeManual')await salvarCfg({mode:'manual'});
-    else if(a==='assumir')await salvarCfg({admin:me(),mode:S.config?.mode,drawn:S.config?.drawn,cipher:S.config?.cipher,n:S.config?.n});
-    else if(a==='sortear'){b.disabled=true;await sortear()}
-    else if(a==='refazer'){if(await confirmar('Refazer o sorteio? Todo mundo recebe um novo amigo secreto. As conversas antigas continuam aparecendo.','Refazer'))await sortear()}
+    else if(a==='assumir')await salvarCfg({admin:me()});
     else if(a==='rm'){if(await confirmar(`Tirar ${nome(uid)} do amigo secreto?`,'Tirar'))await deleteDoc(doc(db,'members',uid))}
     else if(a==='recebi')await setGift('me',{status:'recebido'},'recebido');
     else if(a==='revelar'){if(await confirmar(`Revelar para ${nome(S.alvo)} que você é o amigo secreto?`,'Revelar'))await setGift('santa',{by:me()},'revelado',{uid:me()})}
