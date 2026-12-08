@@ -2,159 +2,228 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b2e">
 <title>Amigo Secreto Anônimo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0f3b2e,#09211a);--panel:light-dark(#fff,#111a17);--ink:light-dark(#1d1b1a,#ece6e0);--muted:light-dark(#6d6662,#a39c95);--line:light-dark(#e8e2dd,#25332e);--soft:light-dark(#f4efeb,#1b2723);--red:light-dark(#c41e3a,#e2475e);--gold:#e9b949}
+/* Correio do amigo secreto: papel branco sobre verde-pinheiro, fita vermelha marca a entrega, selo dourado marca a IA */
+:root{color-scheme:light dark;--pine:#0f3b2e;--bg:light-dark(#0f3b2e,#06170f);--panel:light-dark(#ffffff,#101916);--ink:light-dark(#1b1f1d,#ebe7e2);--muted:light-dark(#66706b,#9ca6a1);--line:light-dark(#e3e9e6,#24322d);--soft:light-dark(#eef3f1,#18241f);--red:light-dark(#c41e3a,#e5485f);--redsoft:light-dark(#fbe9ec,#3a1820);--gold:#e9b949;--goldsoft:light-dark(#fdf5df,#2f2814);--ok:light-dark(#1f8a5b,#43c08a)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05;text-wrap:balance}
-button,input,select,textarea{font:inherit}
-input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 14px;font-size:16px;width:100%}
-.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
-.btn.ghost{background:var(--soft);color:var(--ink)}.btn.small{min-height:36px;padding:0 14px;font-size:14px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.link{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;padding:6px 0;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);background-image:radial-gradient(rgb(255 255 255/.07) 1.2px,transparent 1.4px),radial-gradient(rgb(255 255 255/.04) 1px,transparent 1.2px);background-size:46px 46px,23px 23px;background-position:0 0,11px 17px;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;text-wrap:balance;font-weight:700}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+input,textarea,select{border:1.5px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px;font-size:16px;width:100%;min-height:48px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:16px;height:16px;stroke-width:2.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--red);color:#fff;font-weight:800;white-space:nowrap}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--red);font-weight:800;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .muted{color:var(--muted)}.small{font-size:14px}[hidden]{display:none!important}
-.top{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 20px;color:#fff;display:flex;align-items:center;gap:16px}
-.seal{width:56px;height:56px;flex:none;filter:drop-shadow(0 4px 8px rgb(0 0 0/.3))}
-.top h1{font-size:clamp(30px,4.6vw,46px)}
-.top p{margin:6px 0 0;opacity:.85;max-width:60ch}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border-radius:20px;box-shadow:0 12px 32px rgb(0 0 0/.22)}
-.app{display:flex;flex-direction:column;height:min(80vh,780px);min-height:540px;overflow:hidden}
-.gate{flex:1;padding:clamp(22px,4vw,40px);display:grid;gap:14px;align-content:center;max-width:560px;overflow-y:auto}
-.gate h2{font-size:32px}.gate p{margin:0}
-.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
-.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:800;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
-.col{display:grid;gap:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row input,.row select{flex:1 1 200px;width:auto}
-.err{color:var(--red);font-weight:700;min-height:1.5em}
-#chat{display:flex;flex-direction:column;flex:1;min-height:0}
-.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{flex:1 0 auto;min-height:44px;border:0;background:none;color:var(--muted);font-weight:800;border-radius:10px;padding:0 14px;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
-.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
-.head{padding:14px 18px;border-bottom:1px solid var(--line)}
-.head h2{font-size:24px}.head>p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.gift{margin-top:10px;border:1.5px solid var(--line);border-radius:14px;padding:2px 12px 6px}
-.gift summary{cursor:pointer;min-height:42px;display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
-.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.step{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
-.step[aria-pressed=true]{background:var(--red);color:#fff;border-color:transparent}
-.gstat{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 20%,transparent);white-space:nowrap}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.list{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:78%;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--soft);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
-.msg.mine{align-self:flex-end;background:var(--red);color:#fff;border-radius:16px 16px 4px 16px}
-.msg.mine a{color:#fff}
-.msg small{display:block;font-size:13px;opacity:.75;font-weight:700;margin-bottom:2px;white-space:nowrap}
-.msg.sys{align-self:center;background:none;border:1.5px dashed var(--gold);border-radius:12px;font-size:14px;text-align:center;font-weight:700}
-.msg.sys time{display:block;font-weight:400;font-size:13px;color:var(--muted)}
-.msg:last-child{animation:pop .25s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}}
-.empty{margin:auto;text-align:center;color:var(--muted);max-width:36ch}
-.prev{border-top:1px solid var(--line);padding:12px 12px 0;background:var(--soft)}
-.prev .ph{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-.prev textarea{resize:vertical;min-height:76px;line-height:1.45}
-.pa{padding:8px 0 12px;align-items:center}
-.std{display:flex;align-items:center;gap:8px;padding:10px 14px 0;font-size:14px;color:var(--muted);font-weight:700;cursor:pointer;border-top:1px solid var(--line)}
-.std input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--red)}
-.std:not([hidden])+.compose{border-top:0}
-.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
-.compose textarea{resize:none;height:44px;max-height:140px;line-height:1.4}
-aside{display:grid;gap:16px}
-.side{padding:18px 20px}
-.side h3{font-size:22px;margin-bottom:10px}
-.side p{margin:0 0 10px}
-#board{list-style:none;margin:0;padding:0}
-#board li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
-#board .nm{flex:1;font-weight:700}
-#board em{font-weight:400;color:var(--muted)}
-.side details summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-.side details form{margin:6px 0 4px}
-.how ol{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
-.dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:10}
-.dlg .card{padding:22px;max-width:420px;width:100%}
-.dlg p{margin:0 0 16px;font-weight:700}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:12px 18px;border-radius:12px;font-weight:700;width:max-content;max-width:90vw;z-index:11}
-@media(max-width:600px){.msg{max-width:88%}.head h2{font-size:21px}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input{flex:1 1 180px;width:auto}
+.av{--h:150;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 16px Fraunces,Georgia,serif;color:#fff;background:hsl(var(--h) 45% 38%)}
+.av.big{width:52px;height:52px;font-size:22px}
+.av.anon{background:var(--ink);color:var(--panel)}
+.av.tint{background:var(--redsoft);color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<header class="top">
-  <svg class="seal" viewBox="0 0 56 56" aria-hidden="true">
-    <circle cx="28" cy="28" r="26" fill="#e9b949"/>
-    <circle cx="28" cy="28" r="20" fill="none" stroke="#b5841c" stroke-width="2" stroke-dasharray="3 3"/>
-    <rect x="17" y="25" width="22" height="15" rx="2" fill="#c41e3a"/>
-    <rect x="15" y="20" width="26" height="7" rx="2" fill="#e2475e"/>
-    <rect x="26" y="20" width="4" height="20" fill="#fff"/>
-    <path d="M28 20c-3-7-10-6-9-1.5S28 20 28 20zm0 0c3-7 10-6 9-1.5S28 20 28 20z" fill="#fff"/>
-  </svg>
-  <div>
-    <h1>Amigo secreto</h1>
-    <p>Correio anônimo da turma: pergunte, dê dicas e avise a entrega do presente sem revelar quem você é.</p>
-  </div>
+<body class="out">
+
+<style>
+#app{height:100dvh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;width:100%;max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));color:#fff}
+.bar .seal{width:40px;height:40px;flex:none;filter:drop-shadow(0 3px 6px rgb(0 0 0/.35))}
+.bar h1{font-size:22px;flex:1}
+.bar h1 small{display:block;font:600 13px "Nunito Sans",sans-serif;opacity:.75;margin-top:2px}
+.pill{background:var(--gold);color:#3a2a00;font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px}
+.ibtn{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.12);color:#fff;display:grid;place-items:center;flex:none}
+.mebtn{display:flex;align-items:center;gap:8px;border:0;background:rgb(255 255 255/.12);color:#fff;border-radius:999px;padding:3px 14px 3px 3px;font-weight:800;min-height:44px;max-width:200px}
+.mebtn .av{width:38px;height:38px}
+.mebtn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.out .mebtn{display:none}
+@media(max-width:820px){.bar h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar h1 small{display:none}.mebtn{padding-right:3px}.mebtn .nm{display:none}}
+</style>
+<div id="app">
+<header class="bar">
+  <svg class="seal" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#e9b949"/><circle cx="28" cy="28" r="20" fill="none" stroke="#b5841c" stroke-width="2" stroke-dasharray="3 3"/><rect x="17" y="25" width="22" height="15" rx="2" fill="#c41e3a"/><rect x="15" y="20" width="26" height="7" rx="2" fill="#e2475e"/><rect x="26" y="20" width="4" height="20" fill="#fff"/><path d="M28 20c-3-7-10-6-9-1.5S28 20 28 20zm0 0c3-7 10-6 9-1.5S28 20 28 20z" fill="#fff"/></svg>
+  <h1>Amigo secreto<small>Correio anônimo da turma</small></h1>
+  <span id="demo" class="pill" hidden>Demonstração</span>
+  <button class="ibtn" data-act="help" aria-label="Como funciona"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.9.6c0 1.6-2.4 2-2.4 3.6M12 17h.01"/></svg></button>
+  <button class="mebtn" id="mebtn" data-act="me" aria-label="Sua conta"><span id="meav"></span><span class="nm" id="menm"></span></button>
 </header>
 
-<main class="wrap">
-  <section class="card app" aria-label="Chat do amigo secreto">
-    <div id="gate" class="gate" data-v="load"><p class="muted">Conectando…</p></div>
-    <div id="chat" hidden>
-      <nav id="tabs" class="tabs" role="tablist"></nav>
-      <div id="head" class="head"></div>
+<style>
+.shell{flex:1;min-height:0;display:flex;gap:18px;width:100%;max-width:1180px;margin:0 auto;padding:0 16px 16px}
+.nav{display:flex;flex-direction:column;gap:4px;width:240px;flex:none;padding-top:4px}
+.nav button{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 16px;border:0;border-radius:16px;background:transparent;color:rgb(255 255 255/.82);font-weight:800;text-align:left;white-space:nowrap}
+.nav button:hover{background:rgb(255 255 255/.08)}
+.nav button[aria-current=page]{background:var(--panel);color:var(--ink)}
+.nav button[aria-current=page] svg{color:var(--red)}
+.nav .ls{display:none}
+.badge{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.badge.gold{background:var(--gold);color:#3a2a00}
+.out .nav{display:none}
+.main{flex:1;min-width:0;background:var(--panel);border-radius:26px;box-shadow:0 20px 50px rgb(0 0 0/.3);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:820px){
+  .shell{flex-direction:column;padding:0;gap:0}
+  .main{border-radius:26px 26px 0 0;box-shadow:none}
+  .nav{order:2;flex-direction:row;width:100%;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+  .nav button{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:58px;padding:4px 2px;font-size:12px;color:var(--muted);text-align:center;border-radius:14px}
+  .nav button:hover{background:none}
+  .nav button[aria-current=page]{background:var(--redsoft);color:var(--red)}
+  .nav .ll{display:none}.nav .ls{display:block}
+  .nav .badge{position:absolute;top:3px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:11px}
+}
+</style>
+<div class="shell">
+  <nav id="nav" class="nav" aria-label="Seções"></nav>
+  <main class="main">
+
+<style>
+.gate{flex:1;overflow-y:auto;display:grid;place-items:center;padding:28px 20px}
+.gcard{width:100%;max-width:420px;display:grid;gap:14px}
+.gcard .seal{width:76px;height:76px;margin:0 auto 4px;animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-14px) rotate(-12deg);opacity:0}}
+.gcard h2{text-align:center;font-size:clamp(28px,6vw,34px)}
+.gcard .lead{text-align:center;color:var(--muted);margin:0 0 6px}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;color:var(--muted);font-weight:800}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.fld{display:grid;gap:6px}.fld>span{font-weight:800;font-size:15px}
+.fld small{color:var(--muted);font-size:13px;line-height:1.4}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin:0;text-align:center}
+.gwho{margin:0;text-align:center;color:var(--muted);font-size:14px}
+</style>
+    <section id="gate" class="gate" data-v="load"><p class="muted">Conectando…</p></section>
+
+<style>
+#view{flex:1;min-height:0;display:flex;flex-direction:column}
+.vhead{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+.r1{display:flex;align-items:center;gap:14px}
+.vhead h2{font-size:clamp(21px,3.2vw,26px)}
+.vhead .r1 p{margin:3px 0 0;color:var(--muted);font-size:15px}
+.ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--ink)}
+.lbl{margin:16px 0 0;font-weight:800;font-size:14px}
+.lbl span{font-weight:600;color:var(--muted)}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px}
+.track::before,.track .fill{content:"";position:absolute;left:12.5%;top:14px;height:6px;border-radius:3px}
+.track::before{right:12.5%;background:var(--line)}
+.track .fill{width:calc(75% * var(--p));background:var(--red);transition:width .4s ease}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0 2px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.2;text-align:center}
+.st .dot{width:34px;height:34px;border-radius:50%;background:var(--panel);border:3px solid var(--line);display:grid;place-items:center;z-index:1;color:#fff;transition:background .2s,border-color .2s}
+.st.done{color:var(--ink)}
+.st.done .dot{background:var(--red);border-color:var(--red)}
+.st[data-st]:hover .dot{border-color:var(--red)}
+.st:disabled{cursor:default}
+.hact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px}
+.more{flex:1 1 260px}
+.more summary{cursor:pointer;font-weight:800;color:var(--red);min-height:36px;display:flex;align-items:center}
+.more form{margin-top:6px}
+.note{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:15px;overflow-wrap:anywhere}
+.note a{color:var(--red)}
+</style>
+    <section id="view" hidden>
+      <div id="vhead" class="vhead"></div>
+
+<style>
+.list{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:80%;padding:9px 14px 10px;border-radius:18px 18px 18px 6px;background:var(--soft);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
+.msg.mine{align-self:flex-end;background:var(--red);color:#fff;border-radius:18px 18px 6px 18px}
+.msg.mine a{color:#fff}
+.msg .who{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;opacity:.78;margin-bottom:2px;white-space:nowrap}
+.msg .who time{font-weight:600}
+.msg.sys{align-self:center;max-width:90%;background:var(--goldsoft);border:1.5px dashed var(--gold);border-radius:14px;font-size:14px;text-align:center;font-weight:700;margin:6px 0}
+.msg.sys time{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+.msg:last-child{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:34ch;display:grid;justify-items:center;gap:10px;padding:20px 0}
+.empty svg.i{width:46px;height:46px;stroke-width:1.5;color:var(--line)}
+.empty p{margin:0}
+.pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.pick button{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1.5px solid var(--line);border-radius:18px;background:var(--panel);font-weight:800;font-size:17px;text-align:left}
+.pick button:hover{border-color:var(--red);background:var(--redsoft)}
+.hint{margin:6px 0 0;color:var(--muted);font-size:14px}
+.warn{margin:0 0 6px;background:var(--redsoft);color:var(--red);border-radius:12px;padding:10px 12px;font-weight:700}
+.sum{padding:4px 0 12px}
+.sum p{margin:0 0 8px;font-size:15px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red);border-radius:5px}
+.prow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line)}
+.prow .inf{flex:1}
+.prow b{font-size:16px}
+.mini{display:flex;gap:4px;margin-top:6px;max-width:220px}
+.mini i{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.mini i.on{background:var(--red)}
+</style>
       <div id="list" class="list" aria-live="polite"></div>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.chips button:hover{border-color:var(--red);color:var(--red)}
+.prev{margin:0 12px 10px;border:2px solid var(--gold);border-radius:20px;padding:12px 14px;background:var(--goldsoft)}
+.prev .ph{display:flex;align-items:center;gap:8px;font-weight:800;margin:0}
+.prev .ph svg{color:#b5841c}
+.prev .orig{margin:6px 0 8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.prev textarea{min-height:84px;resize:vertical;line-height:1.45;background:var(--panel)}
+.prev .pst{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.prev .pa{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.composer{border-top:1px solid var(--line);padding:10px 12px 12px;background:var(--panel)}
+.ailine{display:flex;align-items:center;gap:10px;margin:0 4px 8px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
+.sw{position:relative;width:44px;height:26px;border-radius:13px;border:0;background:var(--line);flex:none;padding:0}
+.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true] i{transform:translateX(18px)}
+.sw:disabled{opacity:.5}
+.crow{display:flex;gap:8px;align-items:flex-end}
+.crow textarea{resize:none;height:50px;max-height:150px;border-radius:25px;padding:13px 18px;line-height:1.4}
+.send{width:50px;height:50px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.send:disabled{opacity:.45}
+@media(max-width:600px){.msg{max-width:88%}.vhead{padding:16px 16px 14px}.list{padding:14px 12px}}
+</style>
+      <div id="chips" class="chips" hidden></div>
       <div id="prev" class="prev" hidden>
-        <p class="ph"><b>Versão padronizada</b><span id="pst" class="muted small"></span></p>
-        <textarea id="ptxt" rows="3" maxlength="1000" aria-label="Versão padronizada da mensagem"></textarea>
-        <div class="row pa"><button type="button" class="link" data-act="cancelPrev">Voltar ao meu texto</button><span style="flex:1"></span><button type="button" class="btn ghost" id="pretry" data-act="retry">Tentar de novo</button><button type="button" class="btn" id="psend" data-act="sendPrev">Enviar</button></div>
+        <p class="ph"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Assim sua mensagem vai chegar</p>
+        <p class="orig" id="porig"></p>
+        <textarea id="ptxt" rows="3" maxlength="1000" aria-label="Mensagem revisada"></textarea>
+        <p class="pst" id="pst"></p>
+        <div class="pa"><button type="button" class="link" data-act="cancelPrev">Voltar ao meu texto</button><span style="flex:1"></span><button type="button" class="btn ghost sm" id="pretry" data-act="retry">Outra versão</button><button type="button" class="btn sm" id="psend" data-act="sendPrev">Enviar</button></div>
       </div>
-      <label id="stdl" class="std" hidden><input type="checkbox" id="std" checked> Padronizar com IA antes de enviar (esconde seu jeito de escrever)</label>
-      <form id="compose" class="compose">
-        <textarea id="txt" rows="1" maxlength="1000" placeholder="Escreva…" aria-label="Mensagem"></textarea>
-        <button class="btn" id="send">Enviar</button>
+      <form id="compose" class="composer">
+        <div class="ailine" data-act="toggleAI"><button type="button" id="aisw" class="sw" role="switch" aria-checked="true" aria-label="Padronizar com IA"><i></i></button><span id="aitxt"></span></div>
+        <div class="crow"><textarea id="txt" rows="1" maxlength="1000" placeholder="Escreva…" aria-label="Mensagem"></textarea><button class="send" id="send" aria-label="Enviar"></button></div>
       </form>
-    </div>
-  </section>
+    </section>
+  </main>
+</div>
+</div>
 
-  <aside>
-    <section class="card side">
-      <h3>Presentes</h3>
-      <ul id="board"><li class="muted">Carregando…</li></ul>
-      <p id="count" class="muted small" style="margin:10px 0 0"></p>
-      <details id="me" hidden>
-        <summary>Você é&nbsp;<b id="meName"></b>&nbsp;· opções</summary>
-        <form id="renf" class="row"><input maxlength="24" placeholder="Novo nome" aria-label="Novo nome" required><button class="btn ghost">Trocar nome</button></form>
-        <button class="link" data-act="sair">Sair deste aparelho</button>
-      </details>
-    </section>
-    <section id="admin" class="card side" hidden>
-      <h3>Organização</h3>
-      <div id="adm"></div>
-    </section>
-    <section class="card side how">
-      <h3>Como funciona</h3>
-      <ol>
-        <li>Cada um entra com o próprio nome e cria uma senha. Ninguém precisa de conta.</li>
-        <li>Na aba <b>Quem eu tirei</b>, cada um escolhe quem tirou no sorteio. Fica criptografado com a senha da pessoa.</li>
-        <li><b>Quem eu tirei:</b> você fala com a pessoa como Amigo secreto e atualiza a entrega.</li>
-        <li><b>Meu amigo secreto:</b> você conversa com quem te tirou, sem saber quem é.</li>
-        <li><b>Mural:</b> recados anônimos para todo mundo.</li>
-        <li>Antes de enviar, a IA reescreve seu texto num tom padrão. Você revisa, edita ou pede outra versão.</li>
-      </ol>
-      <p class="muted small">Mensagens anônimas não guardam quem escreveu, e nem o dono do projeto vê quem tirou quem. Ainda dá para chutar pelo horário. É um jogo de confiança entre amigos.</p>
-    </section>
-  </aside>
-</main>
-
-<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true"><div class="card"><p></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-no>Cancelar</button><button class="btn" data-ok>Confirmar</button></div></div></div>
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet .card{width:100%;max-width:480px;max-height:88dvh;overflow-y:auto;background:var(--panel);border-radius:26px 26px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media(min-width:821px){.sheet{align-items:center}.sheet .card{border-radius:26px}}
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.shead h3{font-size:22px;flex:1}
+.shead p{margin:2px 0 0}
+.xbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;flex:none}
+.card h4{font-size:18px;margin:22px 0 6px}
+.card ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.rmrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.rmrow span{flex:1;font-weight:700}
+.ctext{font-size:18px;font-weight:700;margin:4px 0 18px}
+.end{justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--panel);padding:12px 18px;border-radius:14px;font-weight:700;width:max-content;max-width:90vw;text-align:center}
+</style>
+<div id="sheet" class="sheet" hidden><div class="card" role="dialog" aria-modal="true"></div></div>
 <div id="toast" hidden role="status"></div>
 
 <script>
@@ -167,7 +236,7 @@ import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,query,orderBy,ru
 import {getAI,getGenerativeModel,GoogleAIBackend} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
 import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js';
 
-// ===== CONFIGURAÇÃO: cole aqui o firebaseConfig do seu projeto =====
+// ===== CONFIGURAÇÃO =====
 const firebaseConfig={
   apiKey:"AIzaSyCzwbacGgKSDLDOnvxc2W1joOzXbMVmmg4",
   authDomain:"amigo-secreto-1aa8f.firebaseapp.com",
@@ -179,10 +248,27 @@ const firebaseConfig={
 const RECAPTCHA_SITE_KEY='6LfveUIuAAAAAO_qFQKJhMdLvas2ysqljDaCR_rO'; // chave pública do App Check
 const ESPERADO=5;                        // quantas pessoas no amigo secreto
 const MODELO_IA='gemini-3.5-flash-lite'; // modelo grátis do Firebase AI Logic
-// ===================================================================
+const DEMO=new URLSearchParams(location.search).has('demo'); // ?demo = prévia com dados de exemplo, nada é salvo
+// ========================
 
-const ST={nada:['Ainda não comprado','#9a928c'],comprado:['Comprado','#e9b949'],caminho:['A caminho','#3b82c4'],entregue:['Entregue','#2f9e6b'],recebido:['Recebido','#c41e3a']};
-const TABS=[['alvo','Quem eu tirei'],['amigo','Meu amigo secreto'],['mural','Mural da turma']];
+const I={
+  gift:'<path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>',
+  mask:'<path d="M3 7c3-1.6 15-1.6 18 0 0 6-3 10-5 10-1.5 0-2.5-2-4-2s-2.5 2-4 2c-2 0-5-4-5-10z"/><path d="M7 10.5h3M14 10.5h3"/>',
+  mega:'<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8.5a4.5 4.5 0 0 1 0 7M19 5.5a8.5 8.5 0 0 1 0 13"/>',
+  box:'<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>',
+  send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const SEAL=document.querySelector('.bar .seal').outerHTML;
+const STEPS=[['comprado','Comprado'],['caminho','A caminho'],['entregue','Entregue'],['recebido','Recebido']];
+const LV={nada:0,comprado:1,caminho:2,entregue:3,recebido:4};
+const TABS=[['alvo','Quem eu tirei','Quem tirei','gift'],['amigo','Meu amigo secreto','Meu amigo','mask'],['mural','Mural da turma','Mural','mega'],['presentes','Presentes','Presentes','box']];
+const SUG={alvo:['Do que você mais gosta?','Qual seu tamanho de roupa?','Tem alguma cor favorita?','Prefere algo útil ou divertido?','Tem algo que você não gosta?'],
+  amigo:['Uma dica: eu gosto de ','Meu tamanho de roupa é ','Não gosto muito de ','Pode me mandar o rastreio quando enviar?'],
+  mural:['Qual o valor máximo do presente?','Até quando tem que entregar?','Alguém sabe o tamanho de ']};
 const RSA={name:'RSA-OAEP',hash:'SHA-256'};
 const subtle=crypto.subtle;
 const $=s=>document.querySelector(s);
@@ -194,31 +280,41 @@ const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-const hora=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const hora=t=>{const d=new Date(t),hoje=new Date().toDateString()===d.toDateString();return d.toLocaleString('pt-BR',hoje?{hour:'2-digit',minute:'2-digit'}:{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
 const limpa=n=>String(n||'').trim().replace(/\s+/g,' ').slice(0,24);
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 
-const S={members:{},config:null,msgs:[],gifts:{},ok:{m:false,c:false},alvo:null,alvoErr:'',giftOpen:false,gmode:'novo',
-  tab:ls.get('tab','alvo'),seen:ls.get('seen',{}),mine:new Set(ls.get('mine',[]))};
+const S={members:{},config:null,msgs:[],gifts:{},ok:{m:false,c:false},alvo:null,alvoErr:'',giftOpen:false,gmode:'novo',confirmR:null,
+  tab:ls.get('tab','alvo'),seen:ls.get('seen',{}),mine:new Set(ls.get('mine',[])),std:ls.get('std',true)};
 if(!TABS.some(t=>t[0]===S.tab))S.tab='alvo';
-let app,db,model=null,iaOff=false,sess=ls.get('sess',null),privKey=null,memo='',rq=0,headPending=false,ctl=null,orig='',busy=false;
+let app,db,model=null,iaOff=false,sess=ls.get(DEMO?'demo-sess':'sess',null),privKey=null,memo='',rq=0,headPending=false,ctl=null,orig='',busy=false;
 const me=()=>sess?.mid||null;
 const nome=id=>S.members[id]?.name||'Alguém';
 const joined=()=>!!(me()&&S.members[me()]);
 const ready=()=>S.ok.m&&S.ok.c;
 const isAdmin=()=>joined()&&S.config?.admin===me();
 const semAdmin=()=>joined()&&!S.members[S.config?.admin];
-const chip=st=>{const v=ST[st]||ST.nada;return `<span class="chip" style="--c:${v[1]}">${v[0]}</span>`};
+const av=(id,big)=>`<span class="av${big?' big':''}" style="--h:${hue(id)}">${esc((nome(id).trim().charAt(0)||'?').toUpperCase())}</span>`;
 const SYS={comprado:()=>'Presente comprado.',caminho:()=>'Presente a caminho!',entregue:()=>'Presente marcado como entregue.',
   nota:m=>'Info da entrega: '+m.text,recebido:m=>nome(m.to)+' confirmou que recebeu o presente!',revelado:m=>'O amigo secreto se revelou: é '+nome(m.uid)+'!'};
 
-function aviso(t){const g=$('#gate');g.dataset.v='aviso';g.innerHTML=`<p class="muted">${esc(t)}</p>`;g.hidden=false;$('#chat').hidden=true}
-function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{x.hidden=true},6000)}
-function confirmar(txt,ok){return new Promise(r=>{const d=$('#dlg');d.querySelector('p').textContent=txt;d.querySelector('[data-ok]').textContent=ok||'Confirmar';d.hidden=false;d.querySelector('[data-ok]').focus();
-  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.hidden=true;r(b.hasAttribute('data-ok'))}})}
+function aviso(t){const g=$('#gate');g.dataset.v='aviso';g.innerHTML=`<p class="muted" style="text-align:center;max-width:40ch">${esc(t)}</p>`;g.hidden=false;$('#view').hidden=true}
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{x.hidden=true},4500)}
+function sheet(html){const s=$('#sheet'),c=s.querySelector('.card');c.innerHTML=html;s.hidden=false;(c.querySelector('[data-c="1"]')||c.querySelector('input')||c.querySelector('button'))?.focus()}
+function closeSheet(){$('#sheet').hidden=true;if(S.confirmR){S.confirmR(false);S.confirmR=null}}
+function confirmar(txt,ok){return new Promise(r=>{if(S.confirmR)S.confirmR(false);sheet(`<p class="ctext">${esc(txt)}</p><div class="row end"><button class="btn ghost" data-c="0">Cancelar</button><button class="btn" data-c="1">${esc(ok||'Confirmar')}</button></div>`);S.confirmR=r})}
 const erroTxt=err=>{const m=String(err?.code||'')+' '+String(err?.message||err);
   if(/permission-denied|insufficient permissions/i.test(m))return 'Sem permissão no banco. Confira as regras do Firestore.';
-  if(/unavailable|offline|network/i.test(m))return 'Sem conexão. Confira a internet.';
+  if(/unavailable|offline|network/i.test(m))return 'Sem conexão. Confira a internet e tente de novo.';
   return 'Não deu certo: '+String(err?.message||err)+'.'};
+
+// ---------- banco (Firebase, ou memória no modo demonstração) ----------
+const mem={members:{},config:{},gifts:{},msgs:{}};
+const H={};
+function emit(col){if(col==='config')H.config(mem.config.main||null);else H[col](Object.values(mem[col]))}
+async function put(col,id,data,merge){if(DEMO){mem[col][id]=merge?{...(mem[col][id]||{}),...data}:data;emit(col);return}
+  const r=doc(db,col,id);merge?await setDoc(r,data,{merge:true}):await setDoc(r,data)}
+async function del(col,id){if(DEMO){delete mem[col][id];emit(col);return}await deleteDoc(doc(db,col,id))}
 
 // ---------- criptografia ----------
 async function kdf(senha,salt){const base=await subtle.importKey('raw',enc.encode(senha),'PBKDF2',false,['deriveKey']);
@@ -226,13 +322,14 @@ async function kdf(senha,salt){const base=await subtle.importKey('raw',enc.encod
 async function getPriv(){if(!privKey&&sess?.priv)privKey=await subtle.importKey('jwk',sess.priv,RSA,false,['decrypt']);return privKey}
 async function abrir(ct){return dec.decode(await subtle.decrypt(RSA,await getPriv(),unb64(ct)))}
 async function fechar(pubStr,texto){const k=await subtle.importKey('jwk',JSON.parse(pubStr),RSA,false,['encrypt']);return b64(await subtle.encrypt(RSA,k,enc.encode(texto)))}
-function salvarSess(s){sess=s;ls.set('sess',s);privKey=null;memo='';render()}
+function salvarSess(s){sess=s;ls.set(DEMO?'demo-sess':'sess',s);privKey=null;memo='';render()}
 
-// ---------- mensagens / estado ----------
+// ---------- estado ----------
 function threadMsgs(tab){
   if(tab==='alvo')return S.alvo?S.msgs.filter(m=>m.to===S.alvo):[];
   if(tab==='amigo')return S.msgs.filter(m=>m.to===me());
-  return S.msgs.filter(m=>m.to==='mural');
+  if(tab==='mural')return S.msgs.filter(m=>m.to==='mural');
+  return [];
 }
 const isMine=(m,tab)=>tab==='alvo'?m.side==='santa':tab==='amigo'?m.side==='me':S.mine.has(m.id);
 const unread=tab=>threadMsgs(tab).filter(m=>m.t>(S.seen[tab]||0)&&!isMine(m,tab)).length;
@@ -242,83 +339,115 @@ async function resolveAlvo(){
   if(!ct){S.alvo=null;S.alvoErr='';memo='';return}
   if(memo===ct)return;
   try{S.alvo=await abrir(ct);S.alvoErr='';memo=ct}
-  catch(e){S.alvo=null;S.alvoErr='Não consegui ler quem você tirou. Escolha de novo abaixo.'}
+  catch(e){S.alvo=null;S.alvoErr='Não consegui ler quem você tirou. Escolha de novo.'}
 }
 function render(){const n=++rq;resolveAlvo().then(()=>{if(n===rq)paint()})}
 function paint(){
   if(!ready())return;
-  renderGate();renderBoard();renderAdmin();
-  $('#me').hidden=!joined();if(joined())$('#meName').textContent=nome(me());
-  if(!joined())return;
-  renderTabs();renderHead();renderList();renderComposer();
+  document.body.classList.toggle('out',!joined());
+  if(!joined()){renderGate();return}
+  $('#gate').hidden=true;$('#view').hidden=false;
+  $('#meav').innerHTML=av(me());$('#menm').textContent=nome(me());
+  renderNav();renderHead();renderList();renderComposer();
 }
 
+// ---------- telas ----------
 function renderGate(){
-  const g=$('#gate'),c=$('#chat');
-  if(joined()){g.hidden=true;c.hidden=false;return}
-  c.hidden=true;g.hidden=false;
+  const g=$('#gate');g.hidden=false;$('#view').hidden=true;
   const ms=Object.values(S.members).sort((a,b)=>a.name.localeCompare(b.name));
   if(!ms.length)S.gmode='novo';
   const key='join-'+S.gmode+'-'+ms.map(m=>m.mid).join(',');
-  if(g.dataset.v!==key){
-    const lembra=g.querySelector('#jn')?.value||'';
-    g.dataset.v=key;
-    g.innerHTML=`<h2>Quem é você?</h2>
-      ${ms.length?`<div class="seg"><button type="button" data-gm="novo" aria-pressed="${S.gmode==='novo'}">Primeira vez</button><button type="button" data-gm="volta" aria-pressed="${S.gmode==='volta'}">Já entrei antes</button></div>`:''}
-      ${S.gmode==='novo'?`<p class="muted">Use o nome que a turma conhece e crie uma senha só para isso (mínimo 6 caracteres). Ela guarda em segredo quem você tirou e deixa você entrar de outro celular. Não dá para recuperar.</p>
-      <form id="join" class="col"><input id="jn" maxlength="24" placeholder="Seu nome ou apelido" autocomplete="nickname" required aria-label="Seu nome" value="${esc(lembra)}">
-      <input id="js" type="password" minlength="6" placeholder="Crie uma senha" autocomplete="new-password" required aria-label="Senha"><button class="btn">Entrar</button></form>`
-      :`<p class="muted">Escolha seu nome e digite a senha que você criou.</p>
-      <form id="login" class="col"><select id="ln" required aria-label="Seu nome"><option value="">Escolha seu nome…</option>${ms.map(m=>`<option value="${esc(m.mid)}">${esc(m.name)}</option>`).join('')}</select>
-      <input id="ls" type="password" placeholder="Sua senha" autocomplete="current-password" required aria-label="Senha"><button class="btn">Entrar</button></form>`}
-      <p id="jerr" class="err" style="margin:0"></p><p class="muted small">${ms.length?`Já entraram (${ms.length} de ${ESPERADO}): ${esc(ms.map(m=>m.name).join(', '))}`:'Você é o primeiro a chegar e vai ser o organizador.'}</p>`;
-  }
+  if(g.dataset.v===key)return;
+  const lembra=g.querySelector('#jn')?.value||'';
+  g.dataset.v=key;
+  g.innerHTML=`<div class="gcard">${SEAL}
+    <h2>Amigo secreto da turma</h2>
+    <p class="lead">Converse com quem você tirou e com quem te tirou, sem ninguém saber quem é quem.</p>
+    ${ms.length?`<div class="seg"><button type="button" data-gm="novo" aria-pressed="${S.gmode==='novo'}">Primeira vez</button><button type="button" data-gm="volta" aria-pressed="${S.gmode==='volta'}">Já entrei antes</button></div>`:''}
+    ${S.gmode==='novo'?`<form id="join" class="gcard" style="gap:14px">
+      <label class="fld"><span>Seu nome</span><input id="jn" maxlength="24" placeholder="Como a turma te chama" autocomplete="nickname" required value="${esc(lembra)}"></label>
+      <label class="fld"><span>Crie uma senha</span><input id="js" type="password" minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+      <small>Serve pra entrar de outro celular e guarda em segredo quem você tirou. Não dá pra recuperar, então anote.</small></label>
+      <button class="btn">Entrar</button></form>`
+    :`<form id="login" class="gcard" style="gap:14px">
+      <label class="fld"><span>Seu nome</span><select id="ln" required><option value="">Escolha seu nome…</option>${ms.map(m=>`<option value="${esc(m.mid)}">${esc(m.name)}</option>`).join('')}</select></label>
+      <label class="fld"><span>Sua senha</span><input id="ls" type="password" placeholder="A senha que você criou" autocomplete="current-password" required></label>
+      <button class="btn">Entrar</button></form>`}
+    <p id="jerr" class="err"></p>
+    <p class="gwho">${ms.length?`Já entraram ${ms.length} de ${ESPERADO}: ${esc(ms.map(m=>m.name).join(', '))}`:'Você é o primeiro a chegar e vai ser o organizador.'}</p>
+  </div>`;
 }
 
-function renderTabs(){
-  $('#tabs').innerHTML=TABS.map(([k,l])=>{const u=k===S.tab?0:unread(k);
-    return `<button role="tab" data-tab="${k}" aria-selected="${k===S.tab}">${l}${u?`<span class="badge">${u}</span>`:''}</button>`}).join('');
+function renderNav(){
+  $('#nav').innerHTML=TABS.map(([k,long,short,icn])=>{
+    const u=k===S.tab||k==='presentes'?0:unread(k);
+    const b=k==='alvo'&&!S.alvo?'<span class="badge gold" title="Escolha quem você tirou">!</span>':u?`<span class="badge">${u}</span>`:'';
+    return `<button data-tab="${k}"${k===S.tab?' aria-current="page"':''}>${ic(icn)}<span class="ll">${long}</span><span class="ls">${short}</span>${b}</button>`}).join('');
+}
+
+function track(st,editable){
+  const lv=LV[st]??0,p=lv<=1?0:(lv-1)/3;
+  return `<div class="track" style="--p:${p}"><i class="fill"></i>${STEPS.map(([k,l],i)=>{const done=lv>=i+1,can=editable&&k!=='recebido';
+    return `<button class="st${done?' done':''}" ${can?`data-st="${k}" aria-label="Marcar como ${l}"`:'disabled'}><span class="dot">${done?ic('check','i s'):''}</span>${l}</button>`}).join('')}</div>`;
 }
 
 function renderHead(){
-  const H=$('#head'),tab=S.tab,c=S.config,n=Object.keys(S.members).length;
-  if(H.contains(document.activeElement)&&document.activeElement.matches('input,select,textarea')){headPending=true;return}
+  const H2=$('#vhead'),tab=S.tab;
+  if(H2.contains(document.activeElement)&&document.activeElement.matches('input,textarea')){headPending=true;return}
   headPending=false;let h='';
   if(tab==='alvo'&&S.alvo){
-    const nm=esc(nome(S.alvo)),g=S.gifts[S.alvo]||{status:'nada',nota:''};
-    h=`<h2>Você tirou ${nm}</h2><p>Aqui você é o Amigo secreto: ${nm} vê suas mensagens, mas não quem você é. <button class="link" data-act="trocarAlvo">Trocar</button></p>
-    <details class="gift"${S.giftOpen?' open':''}><summary>Entrega do presente: ${chip(g.status)}</summary>
-      <div class="steps">${['comprado','caminho','entregue'].map(k=>`<button class="step" data-st="${k}" aria-pressed="${g.status===k}">${ST[k][0]}</button>`).join('')}</div>
-      <form id="giftf" class="row"><input id="gnote" maxlength="200" placeholder="Código de rastreio, link ou recado (opcional)" value="${esc(g.nota||'')}" aria-label="Informação da entrega"><button class="btn ghost">Enviar info</button></form>
-      ${g.by?'<p class="muted small" style="margin:8px 0 0">Você já se revelou.</p>':'<button class="link" data-act="revelar">Revelar que sou eu</button>'}
-    </details>`;
+    const nm=esc(nome(S.alvo)),g=S.gifts[S.alvo]||{};
+    h=`<div class="r1">${av(S.alvo,1)}<div><h2>Você tirou ${nm}</h2><p>Converse como Amigo secreto: ${nm} não sabe que é você. <button class="link" data-act="trocarAlvo">Trocar</button></p></div></div>
+    <p class="lbl">Entrega do presente <span>(toque pra atualizar)</span></p>${track(g.status,true)}
+    <div class="hact"><details class="more"${S.giftOpen?' open':''}><summary>${g.nota?'Editar rastreio ou recado':'Adicionar rastreio ou recado'}</summary>
+      <form id="giftf" class="row"><input id="gnote" maxlength="200" placeholder="Código de rastreio, link ou recado" value="${esc(g.nota||'')}" aria-label="Informação da entrega"><button class="btn sm">Enviar</button></form></details>
+      ${g.by?'<span class="muted small">Você já se revelou</span>':'<button class="link small" data-act="revelar">Revelar que sou eu</button>'}</div>`;
   }else if(tab==='alvo'){
-    const op=Object.values(S.members).filter(m=>m.mid!==me()).sort((a,b)=>a.name.localeCompare(b.name));
-    h=`<h2>Quem você tirou?</h2><p>${S.alvoErr?esc(S.alvoErr):'Escolha a pessoa que você tirou no sorteio. Fica guardado criptografado com a sua senha; os outros não veem.'}</p>
-    <form id="pick" class="row" style="margin-top:10px"><select id="psel" aria-label="Quem você tirou"><option value="">Escolha…</option>${op.map(m=>`<option value="${esc(m.mid)}">${esc(m.name)}</option>`).join('')}</select><button class="btn">Confirmar</button></form>
-    ${n<ESPERADO?`<p class="muted small" style="margin:8px 0 0">Não achou o nome? A pessoa precisa entrar na página primeiro (${n} de ${ESPERADO}).</p>`:''}`;
+    h=`<div class="r1"><span class="ico">${ic('gift')}</span><div><h2>Quem você tirou?</h2><p>Toque no nome de quem você tirou no sorteio. Só você vê isso.</p></div></div>`;
   }else if(tab==='amigo'){
-    const g=S.gifts[me()];
-    h=`<h2>Seu amigo secreto</h2><p>Ele sabe que é você; você não sabe quem é ele. Pergunte, dê dicas ou combine a entrega.</p>
-    <div class="gstat">Seu presente: ${chip(g?.status||'nada')}${g?.nota?`<span>${linkify(esc(g.nota))}</span>`:''}${g?.by?`<span>De: <b>${esc(nome(g.by))}</b></span>`:''}
-    ${g&&['comprado','caminho','entregue'].includes(g.status)?'<button class="btn small" data-act="recebi">Recebi!</button>':''}</div>`;
-  }else h=`<h2>Mural da turma</h2><p>Tudo aqui é anônimo e todo mundo vê. Bom para perguntas gerais, como tamanhos, gostos e prazos.</p>`;
-  H.innerHTML=h;
+    const g=S.gifts[me()]||{},aberto=['comprado','caminho','entregue'].includes(g.status);
+    h=`<div class="r1"><span class="av anon big">${ic('mask')}</span><div><h2>Seu amigo secreto</h2><p>Quem te tirou. Ele sabe quem você é; você ainda não sabe quem é ele.</p></div></div>
+    <p class="lbl">Seu presente</p>${track(g.status,false)}
+    ${g.nota||g.by||aberto?`<div class="hact">${g.nota?`<span class="note">${linkify(esc(g.nota))}</span>`:''}${g.by?`<span>Presente de <b>${esc(nome(g.by))}</b></span>`:''}${aberto?`<button class="btn sm" data-act="recebi">${ic('check')}Recebi!</button>`:''}</div>`:''}`;
+  }else if(tab==='mural'){
+    h=`<div class="r1"><span class="ico">${ic('mega')}</span><div><h2>Mural da turma</h2><p>Recados anônimos que todo mundo vê: valor, prazo, dúvidas gerais.</p></div></div>`;
+  }else{
+    h=`<div class="r1"><span class="ico">${ic('box')}</span><div><h2>Presentes</h2><p>Como está a entrega de cada um. Quem deu cada presente fica em segredo.</p></div></div>`;
+  }
+  H2.innerHTML=h;
 }
 
 function renderList(){
-  const L=$('#list'),tab=S.tab,ms=threadMsgs(tab);
-  const near=L.scrollHeight-L.scrollTop-L.clientHeight<90;
+  const L=$('#list'),tab=S.tab;
+  if(tab==='alvo'&&!S.alvo){
+    const op=Object.values(S.members).filter(m=>m.mid!==me()).sort((a,b)=>a.name.localeCompare(b.name));
+    const falta=ESPERADO-Object.keys(S.members).length;
+    L.innerHTML=`${S.alvoErr?`<p class="warn">${esc(S.alvoErr)}</p>`:''}
+      ${op.length?`<div class="pick">${op.map(m=>`<button data-pick="${esc(m.mid)}">${av(m.mid)}<span>${esc(m.name)}</span></button>`).join('')}</div>`
+        :`<div class="empty">${ic('gift')}<p>Ninguém além de você entrou ainda. Mande o link pra turma e volte aqui.</p></div>`}
+      ${falta>0&&op.length?`<p class="hint">Ainda faltam ${falta} pessoa${falta>1?'s':''} entrar. Se não achar o nome, volte depois.</p>`:''}`;
+    L.dataset.tab='pick';return;
+  }
+  if(tab==='presentes'){
+    const ms=Object.values(S.members).sort((a,b)=>a.t-b.t),rec=ms.filter(m=>S.gifts[m.mid]?.status==='recebido').length;
+    L.innerHTML=`<div class="sum"><p><b>${rec} de ${ms.length}</b> presentes já chegaram</p><div class="meter"><i style="width:${ms.length?rec/ms.length*100:0}%"></i></div></div>`+
+      ms.map(m=>{const g=S.gifts[m.mid]||{},lv=LV[g.status]??0;
+        return `<div class="prow">${av(m.mid)}<div class="inf"><b>${esc(m.name)}</b>${m.mid===me()?' <span class="muted small">(você)</span>':''}
+          <div class="small muted">${lv?STEPS[lv-1][1]:'Ainda não comprado'}${g.by?`, presente de ${esc(nome(g.by))}`:''}</div>
+          <div class="mini">${[1,2,3,4].map(i=>`<i class="${lv>=i?'on':''}"></i>`).join('')}</div></div></div>`}).join('');
+    L.dataset.tab='presentes';return;
+  }
+  const ms=threadMsgs(tab),near=L.scrollHeight-L.scrollTop-L.clientHeight<90;
   if(!ms.length){
-    const e={alvo:S.alvo?`Ninguém falou ainda. Mande um oi anônimo para ${nome(S.alvo)} ou pergunte do que a pessoa gosta.`:'Assim que você souber quem tirou, a conversa aparece aqui.',
-      amigo:'Seu amigo secreto ainda não escreveu. Você pode começar: conte do que gosta ou deixe uma dica.',
-      mural:'Nada no mural ainda. Pergunte algo para a turma; ninguém vai saber que foi você.'}[tab];
-    L.innerHTML=`<p class="empty">${esc(e)}</p>`;
+    const e={alvo:`Ninguém falou ainda. Mande um oi anônimo pra ${nome(S.alvo)} ou use uma das perguntas abaixo.`,
+      amigo:'Seu amigo secreto ainda não escreveu. Você pode começar dando uma dica do que gosta.',
+      mural:'Nada no mural ainda. Pergunte algo pra turma; ninguém vai saber que foi você.'}[tab];
+    L.innerHTML=`<div class="empty">${ic(TABS.find(t=>t[0]===tab)[3])}<p>${esc(e)}</p></div>`;
   }else L.innerHTML=ms.map(m=>{
     if(m.sys)return `<div class="msg sys">${linkify(esc((SYS[m.sys]||(()=>''))(m)))}<time>${hora(m.t)}</time></div>`;
     const mine=isMine(m,tab);
-    const who=mine?(tab==='amigo'?'Você':'Você (anônimo)'):tab==='alvo'?nome(S.alvo):tab==='amigo'?'Amigo secreto':'Anônimo';
-    return `<div class="msg${mine?' mine':''}"><small>${esc(who)} · ${hora(m.t)}</small>${linkify(esc(m.text))}</div>`;
+    const who=mine?(tab==='amigo'?'Você':'Você, anônimo'):tab==='alvo'?nome(S.alvo):tab==='amigo'?'Amigo secreto':'Anônimo';
+    return `<div class="msg${mine?' mine':''}"><div class="who"><span>${esc(who)}</span><time>${hora(m.t)}</time></div>${linkify(esc(m.text))}</div>`;
   }).join('');
   if(near||L.dataset.tab!==tab)L.scrollTop=L.scrollHeight;
   L.dataset.tab=tab;
@@ -326,46 +455,55 @@ function renderList(){
   if(last>(S.seen[tab]||0)){S.seen[tab]=last;ls.set('seen',S.seen)}
 }
 
-const canStd=()=>!iaOff;
-const useStd=()=>canStd()&&$('#std').checked;
+const useStd=()=>!iaOff&&S.std;
 function renderComposer(){
-  const t=$('#txt'),dis=S.tab==='alvo'&&!S.alvo;
-  t.disabled=$('#send').disabled=dis;
-  $('#stdl').hidden=!canStd()||dis;
-  $('#send').textContent=useStd()?'Padronizar':'Enviar';
-  t.placeholder=S.tab==='alvo'?(S.alvo?`Mensagem anônima para ${nome(S.alvo)}`:'Escolha acima quem você tirou para conversar'):S.tab==='amigo'?'Mensagem para o seu amigo secreto':'Recado anônimo para a turma';
+  const hide=S.tab==='presentes'||(S.tab==='alvo'&&!S.alvo);
+  $('#compose').hidden=hide||!$('#prev').hidden;
+  if(hide){$('#chips').hidden=true;closePrev();return}
+  const on=useStd(),sw=$('#aisw');
+  sw.setAttribute('aria-checked',on);sw.disabled=iaOff;
+  $('#aitxt').textContent=iaOff?'A IA não está disponível agora: a mensagem vai como você escrever':on?'IA ligada: a mensagem chega com texto neutro, sem o seu jeito de escrever':'IA desligada: a mensagem vai do jeito que você escrever';
+  $('#send').innerHTML=ic(on?'spark':'send');$('#send').setAttribute('aria-label',on?'Revisar com IA':'Enviar');
+  $('#txt').placeholder=S.tab==='alvo'?`Escreva pra ${nome(S.alvo)}…`:S.tab==='amigo'?'Escreva pro seu amigo secreto…':'Escreva um recado pra turma…';
+  const vazio=!threadMsgs(S.tab).length&&$('#prev').hidden;
+  $('#chips').hidden=!vazio;
+  if(vazio)$('#chips').innerHTML=(SUG[S.tab]||[]).map((s,i)=>`<button type="button" data-sug="${i}">${esc(s.trim())}</button>`).join('');
 }
 
-function renderBoard(){
-  const ms=Object.values(S.members).sort((a,b)=>a.t-b.t);
-  $('#board').innerHTML=ms.length?ms.map(m=>{const g=S.gifts[m.mid];
-    return `<li><span class="nm">${esc(m.name)}${m.mid===me()?' <em>(você)</em>':''}</span>${chip(g?.status||'nada')}${g?.by?`<span class="muted small" style="flex-basis:100%">presente de ${esc(nome(g.by))}</span>`:''}</li>`}).join('')
-    :'<li class="muted">Ninguém entrou ainda.</li>';
-  $('#count').textContent=`${ms.length} de ${ESPERADO} participantes. Quem deu o presente fica em segredo.`;
+function openMe(){
+  const others=Object.values(S.members).filter(m=>m.mid!==me()).sort((a,b)=>a.name.localeCompare(b.name));
+  sheet(`<div class="shead">${av(me(),1)}<div style="flex:1"><h3>${esc(nome(me()))}</h3><p class="muted small">${isAdmin()?'Você é o organizador':'Participante'}</p></div><button class="xbtn" data-act="closeSheet" aria-label="Fechar">${ic('x')}</button></div>
+    <h4>Trocar nome</h4><form id="renf" class="row"><input maxlength="24" placeholder="Novo nome" aria-label="Novo nome" required><button class="btn sm">Salvar</button></form>
+    ${isAdmin()&&others.length?`<h4>Organização</h4><p class="muted small" style="margin:0 0 6px">Tire quem entrou com nome errado ou repetido.</p>${others.map(m=>`<div class="rmrow">${av(m.mid)}<span>${esc(m.name)}</span><button class="link" data-act="rm" data-uid="${esc(m.mid)}">Tirar</button></div>`).join('')}`:''}
+    ${semAdmin()?'<h4>Organização</h4><p class="muted small" style="margin:0 0 8px">Ninguém está organizando agora.</p><button class="btn ghost sm" data-act="assumir">Assumir a organização</button>':''}
+    <button class="btn ghost" style="width:100%;margin-top:22px" data-act="sair">Sair deste aparelho</button>`);
 }
-
-function renderAdmin(){
-  const A=$('#admin'),others=Object.values(S.members).filter(m=>m.mid!==me());
-  const show=(isAdmin()&&others.length>0)||semAdmin();A.hidden=!show;if(!show)return;
-  if(!isAdmin()){$('#adm').innerHTML='<p>Ninguém está organizando agora.</p><button class="btn ghost" data-act="assumir">Assumir a organização</button>';return}
-  $('#adm').innerHTML=`<p class="muted small">Se alguém entrar com nome errado ou duplicado, tire da lista e peça para entrar de novo.</p>
-    <details><summary>Tirar alguém da lista</summary>${others.map(m=>`<div><button class="link" data-act="rm" data-uid="${esc(m.mid)}">Tirar ${esc(m.name)}</button></div>`).join('')}</details>`;
+function openHelp(){
+  sheet(`<div class="shead"><h3>Como funciona</h3><button class="xbtn" data-act="closeSheet" aria-label="Fechar">${ic('x')}</button></div>
+    <ol><li>Entre com o seu nome e crie uma senha. Ninguém precisa de conta.</li>
+    <li>Em <b>Quem eu tirei</b>, toque no nome de quem você tirou no sorteio. Só você vê.</li>
+    <li>Converse com essa pessoa sem ela saber que é você e atualize a entrega do presente.</li>
+    <li>Em <b>Meu amigo secreto</b>, fale com quem te tirou e acompanhe o seu presente.</li>
+    <li>O <b>Mural</b> é pra dúvidas da turma toda, também anônimas.</li>
+    <li>Com a IA ligada, sua mensagem é reescrita num tom neutro. Você confere, edita ou pede outra versão antes de enviar.</li></ol>
+    <h4>Privacidade</h4><p class="muted small" style="margin:0">As mensagens anônimas não guardam quem escreveu, e nem o dono do projeto vê quem tirou quem. Ainda dá pra chutar pelo horário. É um jogo de confiança entre amigos.</p>`);
 }
 
 // ---------- ações ----------
-const salvarCfg=p=>setDoc(doc(db,'config','main'),{admin:p.admin??S.config?.admin??me(),t:Date.now()});
+const salvarCfg=p=>put('config','main',{admin:p.admin??S.config?.admin??me(),t:Date.now()});
 
 async function criar(n,senha){
   n=limpa(n);
-  if(!n)throw new Error('escreva um nome');
+  if(!n)throw new Error('escreva seu nome');
   if(Object.values(S.members).some(m=>m.name.toLowerCase()===n.toLowerCase()))throw new Error('já tem alguém com esse nome. Se for você, use “Já entrei antes”');
   if(senha.length<6)throw new Error('a senha precisa ter pelo menos 6 caracteres');
   const kp=await subtle.generateKey({...RSA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);
   const privJ=await subtle.exportKey('jwk',kp.privateKey),pub=JSON.stringify(await subtle.exportKey('jwk',kp.publicKey));
   const salt=rnd(16),iv=rnd(12),ct=await subtle.encrypt({name:'AES-GCM',iv},await kdf(senha,salt),enc.encode(JSON.stringify(privJ)));
   const mid=rid();
-  await setDoc(doc(db,'members',mid),{mid,name:n,pub,wrap:{salt:b64(salt),iv:b64(iv),ct:b64(ct)},alvo:'',t:Date.now()});
+  await put('members',mid,{mid,name:n,pub,wrap:{salt:b64(salt),iv:b64(iv),ct:b64(ct)},alvo:'',t:Date.now()});
   salvarSess({mid,priv:privJ});
+  if(DEMO){if(!mem.config.main)await salvarCfg({admin:mid});const id=rid();await put('msgs',id,{id,to:mid,side:'santa',text:'Oi! Sou seu amigo secreto. Do que você mais gosta?',t:Date.now()});return}
   runTransaction(db,async tx=>{const ref=doc(db,'config','main');const s=await tx.get(ref);if(!s.exists())tx.set(ref,{admin:mid,t:Date.now()})}).catch(()=>{});
 }
 async function voltar(mid,senha){
@@ -375,28 +513,32 @@ async function voltar(mid,senha){
   catch(e){throw new Error('senha errada')}
   salvarSess({mid,priv:privJ});
 }
-
 async function enviar(text){
   text=text.trim().slice(0,1000);if(!text)return;
   const tab=S.tab,to=tab==='alvo'?S.alvo:tab==='amigo'?me():'mural';if(!to)return;
   const id=rid();
   if(tab==='mural'){S.mine.add(id);ls.set('mine',[...S.mine].slice(-300))}
-  await setDoc(doc(db,'msgs',id),{id,to,side:tab==='alvo'?'santa':tab==='amigo'?'me':'anon',text,t:Date.now()});
+  await put('msgs',id,{id,to,side:tab==='alvo'?'santa':tab==='amigo'?'me':'anon',text,t:Date.now()});
 }
-
 async function setGift(side,patch,sys,extra){
   const to=side==='santa'?S.alvo:me();if(!to)return;
   const cur=S.gifts[to]||{};
-  await setDoc(doc(db,'gifts',to),{status:cur.status||'nada',nota:cur.nota||'',by:cur.by||'',...patch,to,t:Date.now()});
-  if(sys){const id=rid();await setDoc(doc(db,'msgs',id),{id,to,side,sys,text:'',...(extra||{}),t:Date.now()})}
+  await put('gifts',to,{status:cur.status||'nada',nota:cur.nota||'',by:cur.by||'',...patch,to,t:Date.now()});
+  if(sys){const id=rid();await put('msgs',id,{id,to,side,sys,text:'',...(extra||{}),t:Date.now()})}
 }
 
 // ---------- IA: padronização ----------
 function closePrev(){ctl=null;$('#prev').hidden=true}
 function prevBusy(on){$('#ptxt').readOnly=on;$('#pretry').disabled=$('#psend').disabled=on}
+async function* demoIA(t){
+  let s=t.replace(/\bvc\b/gi,'você').replace(/\btbm\b/gi,'também').replace(/\bpq\b/gi,'porque').replace(/\bq\b/gi,'que').replace(/\b(k{2,}|rs+|haha+)\b/gi,'').replace(/([!?.])\1+/g,'$1').replace(/\s+/g,' ').trim();
+  s=s.charAt(0).toUpperCase()+s.slice(1);if(!/[.!?]$/.test(s))s+='.';
+  for(const w of s.split(/(?<= )/)){await new Promise(r=>setTimeout(r,45));yield w}
+}
 async function padronizar(anterior){
   const pt=$('#ptxt'),st=$('#pst'),my=ctl={};
-  $('#prev').hidden=false;pt.value='';pt.placeholder='Reescrevendo…';st.textContent='Reescrevendo em tom neutro…';prevBusy(true);
+  $('#prev').hidden=false;$('#chips').hidden=true;$('#compose').hidden=true;$('#porig').textContent='Seu texto: '+orig;
+  pt.value='';pt.placeholder='Reescrevendo…';st.textContent='A IA está reescrevendo em tom neutro…';prevBusy(true);
   const ctx=S.tab==='alvo'?`uma mensagem anônima que um amigo secreto vai mandar para ${nome(S.alvo)}`
     :S.tab==='amigo'?'uma mensagem que uma pessoa vai mandar para o próprio amigo secreto, que ela não sabe quem é'
     :'um recado anônimo no mural de um grupo de amigo secreto';
@@ -413,20 +555,22 @@ Responda só com a mensagem reescrita, sem aspas e sem comentários.
 Mensagem original:
 """${orig}"""`;
   try{
-    if(!model)model=getGenerativeModel(getAI(app,{backend:new GoogleAIBackend()}),{model:MODELO_IA});
-    const r=await model.generateContentStream(prompt);
+    let stream;
+    if(DEMO)stream=demoIA(orig);
+    else{if(!model)model=getGenerativeModel(getAI(app,{backend:new GoogleAIBackend()}),{model:MODELO_IA});
+      stream=(async function*(){const r=await model.generateContentStream(prompt);for await(const ch of r.stream)yield ch.text()})()}
     let out='';
-    for await(const ch of r.stream){if(my!==ctl)return;out+=ch.text();pt.value=out}
+    for await(const piece of stream){if(my!==ctl)return;out+=piece;pt.value=out}
     if(my!==ctl)return;
     pt.value=out.trim().replace(/^["“”']+|["“”']+$/g,'')||orig;
-    st.textContent='Edite se quiser. É exatamente isso que vai ser enviado.';
+    st.textContent='Pode editar à vontade. É exatamente isso que vai ser enviado.';
   }catch(err){
     if(my!==ctl)return;
     const m=String(err?.code||'')+' '+String(err?.message||err);
     pt.value=pt.value||orig;
-    if(/429|quota|exhausted|rate/i.test(m))st.textContent='O limite grátis da IA estourou por agora. Espere um minuto, ou edite e envie você mesmo.';
-    else if(/api-not-enabled|not been used|disabled|403|PERMISSION_DENIED|not found|404/i.test(m)){st.textContent='A IA não está ativada no Firebase. Edite e envie você mesmo.';iaOff=true;renderComposer()}
-    else st.textContent='A IA não respondeu. Tente de novo, ou edite e envie você mesmo.';
+    if(/429|quota|exhausted|rate/i.test(m))st.textContent='O limite grátis da IA acabou por agora. Espere um minuto, ou edite e envie você mesmo.';
+    else if(/api-not-enabled|not been used|disabled|403|PERMISSION_DENIED|not found|404/i.test(m)){st.textContent='A IA não está disponível. Edite e envie você mesmo.';iaOff=true}
+    else st.textContent='A IA não respondeu. Tente outra versão, ou edite e envie você mesmo.';
     console.warn('IA:',err);
   }
   pt.placeholder='';prevBusy(false);
@@ -445,47 +589,70 @@ document.addEventListener('submit',async e=>{
     }
     if(f.id==='renf'){const n=limpa(f.querySelector('input').value);if(!n)return;
       if(Object.values(S.members).some(m=>m.mid!==me()&&m.name.toLowerCase()===n.toLowerCase()))return toast('Já tem alguém com esse nome.');
-      await setDoc(doc(db,'members',me()),{name:n},{merge:true});f.reset();f.closest('details').open=false;toast('Nome atualizado.')}
+      await put('members',me(),{name:n},true);closeSheet();toast('Nome trocado para '+n+'.')}
     if(f.id==='compose'){const t=$('#txt'),v=t.value;if(!v.trim())return;
       if(useStd()){orig=v.trim().slice(0,1000);await padronizar();return}
       t.value='';t.style.height='';try{await enviar(v)}catch(err){t.value=v;throw err}}
-    if(f.id==='pick'){const u=$('#psel').value;if(u){$('#psel').blur();await setDoc(doc(db,'members',me()),{alvo:await fechar(S.members[me()].pub,u)},{merge:true})}}
     if(f.id==='giftf'){const v=$('#gnote').value.trim().slice(0,200);$('#gnote').blur();await setGift('santa',{nota:v},v?'nota':null,{text:v});toast('Info da entrega enviada.')}
   }catch(err){toast(erroTxt(err))}
 });
 
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-tab],[data-act],[data-st],[data-gm]');if(!b)return;
+  if(e.target.id==='sheet'){closeSheet();return}
+  const b=e.target.closest('[data-tab],[data-act],[data-st],[data-gm],[data-pick],[data-sug],[data-c]');if(!b)return;
+  if(b.dataset.c){const r=S.confirmR;S.confirmR=null;$('#sheet').hidden=true;r?.(b.dataset.c==='1');return}
   if(b.dataset.gm){S.gmode=b.dataset.gm;renderGate();return}
-  if(b.dataset.tab){closePrev();S.tab=b.dataset.tab;ls.set('tab',S.tab);paint();$('#txt').disabled||$('#txt').focus({preventScroll:true});return}
+  if(b.dataset.tab){if(b.dataset.tab!==S.tab)closePrev();S.tab=b.dataset.tab;ls.set('tab',S.tab);paint();return}
+  if(b.dataset.sug){const t=$('#txt');t.value=SUG[S.tab][+b.dataset.sug];t.focus();t.setSelectionRange(t.value.length,t.value.length);t.dispatchEvent(new Event('input'));return}
   const a=b.dataset.act,uid=b.dataset.uid;
   try{
-    if(b.dataset.st){const k=b.dataset.st;if((S.gifts[S.alvo]?.status)!==k)await setGift('santa',{status:k},k)}
-    else if(a==='assumir')await salvarCfg({admin:me()});
-    else if(a==='rm'){if(await confirmar(`Tirar ${nome(uid)} do amigo secreto?`,'Tirar'))await deleteDoc(doc(db,'members',uid))}
-    else if(a==='recebi')await setGift('me',{status:'recebido'},'recebido');
-    else if(a==='revelar'){if(await confirmar(`Revelar para ${nome(S.alvo)} que você é o amigo secreto?`,'Revelar'))await setGift('santa',{by:me()},'revelado',{uid:me()})}
-    else if(a==='trocarAlvo')await setDoc(doc(db,'members',me()),{alvo:''},{merge:true});
-    else if(a==='sair'){if(await confirmar('Sair deste aparelho? Para voltar, use seu nome e sua senha.','Sair')){closePrev();ls.set('sess',null);sess=null;privKey=null;memo='';$('#gate').dataset.v='';render()}}
+    if(b.dataset.pick){const u=b.dataset.pick;
+      if(await confirmar(`Você tirou ${nome(u)} no sorteio?`,'Sim, tirei')){await put('members',me(),{alvo:await fechar(S.members[me()].pub,u)},true);toast('Pronto! Agora você já pode falar com '+nome(u)+'.')}}
+    else if(b.dataset.st){const k=b.dataset.st;if((S.gifts[S.alvo]?.status)!==k){await setGift('santa',{status:k},k);toast('Entrega marcada como '+STEPS.find(s=>s[0]===k)[1].toLowerCase()+'.')}}
+    else if(a==='toggleAI'){if(iaOff)return;S.std=!S.std;ls.set('std',S.std);if(!S.std)closePrev();renderComposer()}
+    else if(a==='help')openHelp();
+    else if(a==='me')openMe();
+    else if(a==='closeSheet')closeSheet();
+    else if(a==='assumir'){await salvarCfg({admin:me()});closeSheet();toast('Agora você é o organizador.')}
+    else if(a==='rm'){if(await confirmar(`Tirar ${nome(uid)} do amigo secreto?`,'Tirar')){await del('members',uid);toast('Pessoa removida da lista.')}}
+    else if(a==='recebi'){await setGift('me',{status:'recebido'},'recebido');toast('Oba! Marcado como recebido.')}
+    else if(a==='revelar'){if(await confirmar(`Revelar pra ${nome(S.alvo)} que você é o amigo secreto?`,'Revelar'))await setGift('santa',{by:me()},'revelado',{uid:me()})}
+    else if(a==='trocarAlvo'){if(await confirmar('Escolher de novo quem você tirou?','Escolher de novo'))await put('members',me(),{alvo:''},true)}
+    else if(a==='sair'){if(await confirmar('Sair deste aparelho? Pra voltar, use seu nome e sua senha.','Sair')){closePrev();ls.set(DEMO?'demo-sess':'sess',null);sess=null;privKey=null;memo='';$('#gate').dataset.v='';render()}}
     else if(a==='retry')await padronizar($('#ptxt').value);
-    else if(a==='cancelPrev'){closePrev();$('#txt').focus()}
+    else if(a==='cancelPrev'){closePrev();renderComposer();$('#txt').focus()}
     else if(a==='sendPrev'){const v=$('#ptxt').value;if(!v.trim())return;b.disabled=true;await enviar(v);
-      const t=$('#txt');t.value='';t.style.height='';closePrev();b.disabled=false}
+      const t=$('#txt');t.value='';t.style.height='';closePrev();b.disabled=false;renderComposer()}
   }catch(err){toast(erroTxt(err));b.disabled=false}
 });
 
-document.addEventListener('toggle',e=>{if(e.target.classList?.contains('gift'))S.giftOpen=e.target.open},true);
-$('#head').addEventListener('focusout',e=>{if(headPending&&!$('#head').contains(e.relatedTarget))setTimeout(renderHead,0)});
-$('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#compose').requestSubmit()}});
-$('#txt').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight+3,140)+'px'});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden)$('#dlg [data-no]').click()});
-$('#std').checked=ls.get('std',true);
-$('#std').addEventListener('change',e=>{ls.set('std',e.target.checked);if(!e.target.checked)closePrev();renderComposer()});
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('more'))S.giftOpen=e.target.open},true);
+$('#vhead').addEventListener('focusout',e=>{if(headPending&&!$('#vhead').contains(e.relatedTarget))setTimeout(renderHead,0)});
+$('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('#compose').requestSubmit()}});
+$('#txt').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight+3,150)+'px'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-// ---------- início ----------
+// ---------- dados recebidos ----------
+H.members=list=>{S.members={};for(const v of list)if(v?.mid&&v.name)S.members[v.mid]=v;S.ok.m=true;render()};
+H.config=v=>{S.config=v;S.ok.c=true;render()};
+H.gifts=list=>{S.gifts={};for(const v of list)if(v?.to)S.gifts[v.to]=v;if(ready()&&joined()){renderHead();if(S.tab==='presentes')renderList()}};
+H.msgs=list=>{S.msgs=list.filter(v=>v?.to&&typeof v.t==='number').sort((a,b)=>a.t-b.t);if(ready()&&joined()){renderList();renderNav();if($('#prev').hidden)renderComposer()}};
+
+function setupDemo(){
+  $('#demo').hidden=false;
+  const now=Date.now();
+  [['d1','Lucas'],['d2','Bia'],['d3','Rafa'],['d4','Gabi']].forEach(([mid,name],i)=>{mem.members[mid]={mid,name,t:now-90000+i}});
+  mem.config.main={admin:'d1',t:now};
+  mem.gifts.d2={to:'d2',status:'caminho',nota:'',by:'',t:now};
+  mem.gifts.d3={to:'d3',status:'recebido',nota:'',by:'',t:now};
+  mem.msgs.m1={id:'m1',to:'mural',side:'anon',text:'Qual o valor máximo do presente? Ficou combinado 50 reais?',t:now-3600e3};
+  mem.msgs.m2={id:'m2',to:'mural',side:'anon',text:'Sim, até 50 reais. A entrega é até o dia 20.',t:now-3000e3};
+  ['members','config','gifts','msgs'].forEach(emit);
+}
+
 async function init(){
   if(!subtle)return aviso('Este navegador não tem criptografia disponível. Abra pelo link https em um navegador atualizado.');
-  if(firebaseConfig.apiKey.startsWith('COLE'))return aviso('Falta colar o firebaseConfig no código (topo do script).');
+  if(DEMO)return setupDemo();
   try{
     app=initializeApp(firebaseConfig);
     try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('App Check:',e)}
@@ -493,15 +660,13 @@ async function init(){
     await signInAnonymously(getAuth(app));
   }catch(err){
     const m=String(err?.code||err?.message||err);
-    return aviso(/operation-not-allowed|admin-restricted/.test(m)?'O login anônimo está desligado. No Firebase: Authentication › Método de login › Anônimo › Ativar.'
-      :/unauthorized-domain/.test(m)?'Este site não está autorizado. No Firebase: Authentication › Configurações › Domínios autorizados › adicione o endereço do site.'
-      :'Não consegui conectar ao Firebase: '+m);
+    return aviso(/operation-not-allowed|admin-restricted/.test(m)?'O login anônimo está desligado no Firebase.':/unauthorized-domain/.test(m)?'Este endereço não está autorizado no Firebase.':'Não consegui conectar: '+m);
   }
   const fail=err=>aviso(/permission/i.test(String(err?.code))?'O banco recusou o acesso. Confira as regras do Firestore.':'Erro no banco: '+(err?.message||err));
-  onSnapshot(collection(db,'members'),s=>{S.members={};s.forEach(d=>{const v=d.data();if(v?.mid&&v.name)S.members[v.mid]=v});S.ok.m=true;render()},fail);
-  onSnapshot(doc(db,'config','main'),s=>{S.config=s.exists()?s.data():null;S.ok.c=true;render()},fail);
-  onSnapshot(collection(db,'gifts'),s=>{S.gifts={};s.forEach(d=>{const v=d.data();if(v?.to)S.gifts[v.to]=v});if(ready()){renderBoard();if(joined())renderHead()}},fail);
-  onSnapshot(query(collection(db,'msgs'),orderBy('t')),s=>{S.msgs=s.docs.map(d=>d.data()).filter(v=>v?.to&&typeof v.t==='number');if(ready()&&joined()){renderList();renderTabs()}},fail);
+  onSnapshot(collection(db,'members'),s=>H.members(s.docs.map(d=>d.data())),fail);
+  onSnapshot(doc(db,'config','main'),s=>H.config(s.exists()?s.data():null),fail);
+  onSnapshot(collection(db,'gifts'),s=>H.gifts(s.docs.map(d=>d.data())),fail);
+  onSnapshot(query(collection(db,'msgs'),orderBy('t')),s=>H.msgs(s.docs.map(d=>d.data())),fail);
 }
 init();
 </script>
