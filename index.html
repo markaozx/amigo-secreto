@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto Anônimo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3b2e,#09211a);--panel:light-dark(#fff,#111a17);--ink:light-dark(#1d1b1a,#ece6e0);--muted:light-dark(#6d6662,#a39c95);--line:light-dark(#e8e2dd,#25332e);--soft:light-dark(#f4efeb,#1b2723);--red:light-dark(#c41e3a,#e2475e);--gold:#e9b949}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05;text-wrap:balance}
+button,input,select,textarea{font:inherit}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 14px;font-size:16px;width:100%}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--soft);color:var(--ink)}.btn.small{min-height:36px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;padding:6px 0;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.muted{color:var(--muted)}.small{font-size:14px}[hidden]{display:none!important}
+.top{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 20px;color:#fff;display:flex;align-items:center;gap:16px}
+.seal{width:56px;height:56px;flex:none;filter:drop-shadow(0 4px 8px rgb(0 0 0/.3))}
+.top h1{font-size:clamp(30px,4.6vw,46px)}
+.top p{margin:6px 0 0;opacity:.85;max-width:60ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:20px;box-shadow:0 12px 32px rgb(0 0 0/.22)}
+.app{display:flex;flex-direction:column;height:min(80vh,780px);min-height:540px;overflow:hidden}
+.gate{flex:1;padding:clamp(22px,4vw,40px);display:grid;gap:14px;align-content:center;max-width:560px;overflow-y:auto}
+.gate h2{font-size:32px}.gate p{margin:0}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.col{display:grid;gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input,.row select{flex:1 1 200px;width:auto}
+.err{color:var(--red);font-weight:700;min-height:1.5em}
+#chat{display:flex;flex-direction:column;flex:1;min-height:0}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:44px;border:0;background:none;color:var(--muted);font-weight:800;border-radius:10px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
+.head{padding:14px 18px;border-bottom:1px solid var(--line)}
+.head h2{font-size:24px}.head>p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.gift{margin-top:10px;border:1.5px solid var(--line);border-radius:14px;padding:2px 12px 6px}
+.gift summary{cursor:pointer;min-height:42px;display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.step{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+.step[aria-pressed=true]{background:var(--red);color:#fff;border-color:transparent}
+.gstat{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 20%,transparent);white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.list{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--soft);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.mine{align-self:flex-end;background:var(--red);color:#fff;border-radius:16px 16px 4px 16px}
+.msg.mine a{color:#fff}
+.msg small{display:block;font-size:13px;opacity:.75;font-weight:700;margin-bottom:2px;white-space:nowrap}
+.msg.sys{align-self:center;background:none;border:1.5px dashed var(--gold);border-radius:12px;font-size:14px;text-align:center;font-weight:700}
+.msg.sys time{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.msg:last-child{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:36ch}
+.prev{border-top:1px solid var(--line);padding:12px 12px 0;background:var(--soft)}
+.prev .ph{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.prev textarea{resize:vertical;min-height:76px;line-height:1.45}
+.pa{padding:8px 0 12px;align-items:center}
+.std{display:flex;align-items:center;gap:8px;padding:10px 14px 0;font-size:14px;color:var(--muted);font-weight:700;cursor:pointer;border-top:1px solid var(--line)}
+.std input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--red)}
+.std:not([hidden])+.compose{border-top:0}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
+.compose textarea{resize:none;height:44px;max-height:140px;line-height:1.4}
+aside{display:grid;gap:16px}
+.side{padding:18px 20px}
+.side h3{font-size:22px;margin-bottom:10px}
+.side p{margin:0 0 10px}
+#board{list-style:none;margin:0;padding:0}
+#board li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
+#board .nm{flex:1;font-weight:700}
+#board em{font-weight:400;color:var(--muted)}
+.side details summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.side details form{margin:6px 0 4px}
+.how ol{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:10}
+.dlg .card{padding:22px;max-width:420px;width:100%}
+.dlg p{margin:0 0 16px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:12px 18px;border-radius:12px;font-weight:700;width:max-content;max-width:90vw;z-index:11}
+@media(max-width:600px){.msg{max-width:88%}.head h2{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="seal" viewBox="0 0 56 56" aria-hidden="true">
+    <circle cx="28" cy="28" r="26" fill="#e9b949"/>
+    <circle cx="28" cy="28" r="20" fill="none" stroke="#b5841c" stroke-width="2" stroke-dasharray="3 3"/>
+    <rect x="17" y="25" width="22" height="15" rx="2" fill="#c41e3a"/>
+    <rect x="15" y="20" width="26" height="7" rx="2" fill="#e2475e"/>
+    <rect x="26" y="20" width="4" height="20" fill="#fff"/>
+    <path d="M28 20c-3-7-10-6-9-1.5S28 20 28 20zm0 0c3-7 10-6 9-1.5S28 20 28 20z" fill="#fff"/>
+  </svg>
+  <div>
+    <h1>Amigo secreto</h1>
+    <p>Correio anônimo da turma: pergunte, dê dicas e avise a entrega do presente sem revelar quem você é.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card app" aria-label="Chat do amigo secreto">
+    <div id="gate" class="gate" data-v="load"><p class="muted">Conectando…</p></div>
+    <div id="chat" hidden>
+      <nav id="tabs" class="tabs" role="tablist"></nav>
+      <div id="head" class="head"></div>
+      <div id="list" class="list" aria-live="polite"></div>
+      <div id="prev" class="prev" hidden>
+        <p class="ph"><b>Versão padronizada</b><span id="pst" class="muted small"></span></p>
+        <textarea id="ptxt" rows="3" maxlength="1000" aria-label="Versão padronizada da mensagem"></textarea>
+        <div class="row pa"><button type="button" class="link" data-act="cancelPrev">Voltar ao meu texto</button><span style="flex:1"></span><button type="button" class="btn ghost" id="pretry" data-act="retry">Tentar de novo</button><button type="button" class="btn" id="psend" data-act="sendPrev">Enviar</button></div>
+      </div>
+      <label id="stdl" class="std" hidden><input type="checkbox" id="std" checked> Padronizar com IA antes de enviar (esconde seu jeito de escrever)</label>
+      <form id="compose" class="compose">
+        <textarea id="txt" rows="1" maxlength="1000" placeholder="Escreva…" aria-label="Mensagem"></textarea>
+        <button class="btn" id="send">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <aside>
+    <section class="card side">
+      <h3>Presentes</h3>
+      <ul id="board"><li class="muted">Carregando…</li></ul>
+      <p id="count" class="muted small" style="margin:10px 0 0"></p>
+      <details id="me" hidden>
+        <summary>Você é&nbsp;<b id="meName"></b>&nbsp;· opções</summary>
+        <form id="renf" class="row"><input maxlength="24" placeholder="Novo nome" aria-label="Novo nome" required><button class="btn ghost">Trocar nome</button></form>
+        <button class="link" data-act="sair">Sair deste aparelho</button>
+      </details>
+    </section>
+    <section id="admin" class="card side" hidden>
+      <h3>Organização</h3>
+      <div id="adm"></div>
+    </section>
+    <section class="card side how">
+      <h3>Como funciona</h3>
+      <ol>
+        <li>Cada um entra com o próprio nome e cria uma senha. Ninguém precisa de conta.</li>
+        <li>O organizador sorteia aqui (cada pessoa abre só o próprio envelope, criptografado com a senha dela) ou cada um informa quem tirou.</li>
+        <li><b>Quem eu tirei:</b> você fala com a pessoa como Amigo secreto e atualiza a entrega.</li>
+        <li><b>Meu amigo secreto:</b> você conversa com quem te tirou, sem saber quem é.</li>
+        <li><b>Mural:</b> recados anônimos para todo mundo.</li>
+        <li>Nas conversas anônimas, a IA reescreve seu texto num tom padrão. Você revisa, edita ou pede outra versão antes de enviar.</li>
+      </ol>
+      <p class="muted small">Mensagens anônimas não guardam quem escreveu, e nem o dono do projeto vê o sorteio. Ainda dá para chutar pelo horário. É um jogo de confiança entre amigos.</p>
+    </section>
+  </aside>
+</main>
+
+<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true"><div class="card"><p></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-no>Cancelar</button><button class="btn" data-ok>Confirmar</button></div></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+setTimeout(()=>{const g=document.getElementById('gate');if(g&&g.dataset.v==='load')g.innerHTML='<p class="muted">Não consegui carregar. Confira a internet e recarregue a página.</p>'},15000);
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,signInAnonymously} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,query,orderBy,runTransaction} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getAI,getGenerativeModel,GoogleAIBackend} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
+import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js';
+
+// ===== CONFIGURAÇÃO: cole aqui o firebaseConfig do seu projeto =====
+const firebaseConfig={
+  apiKey:"AIzaSyCzwbacGgKSDLDOnvxc2W1joOzXbMVmmg4",
+  authDomain:"amigo-secreto-1aa8f.firebaseapp.com",
+  projectId:"amigo-secreto-1aa8f",
+  storageBucket:"amigo-secreto-1aa8f.firebasestorage.app",
+  messagingSenderId:"751636036742",
+  appId:"1:751636036742:web:86a03004c71c82123fa507"
+};
+const RECAPTCHA_SITE_KEY='6LfveUIuAAAAAO_qFQKJhMdLvas2ysqljDaCR_rO'; // chave pública do App Check
+const ESPERADO=5;                        // quantas pessoas no amigo secreto
+const MODELO_IA='gemini-3.5-flash-lite'; // modelo grátis do Firebase AI Logic
+// ===================================================================
+
+const ST={nada:['Ainda não comprado','#9a928c'],comprado:['Comprado','#e9b949'],caminho:['A caminho','#3b82c4'],entregue:['Entregue','#2f9e6b'],recebido:['Recebido','#c41e3a']};
+const TABS=[['alvo','Quem eu tirei'],['amigo','Meu amigo secreto'],['mural','Mural da turma']];
+const RSA={name:'RSA-OAEP',hash:'SHA-256'};
+const subtle=crypto.subtle;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const linkify=h=>h.replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('as:'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('as:'+k,JSON.stringify(v))}catch(e){}}};
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const hora=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const limpa=n=>String(n||'').trim().replace(/\s+/g,' ').slice(0,24);
+
+const S={members:{},config:null,msgs:[],gifts:{},ok:{m:false,c:false},alvo:null,alvoErr:'',giftOpen:false,gmode:'novo',
+  tab:ls.get('tab','alvo'),seen:ls.get('seen',{}),mine:new Set(ls.get('mine',[]))};
+if(!TABS.some(t=>t[0]===S.tab))S.tab='alvo';
+let app,db,model=null,iaOff=false,sess=ls.get('sess',null),privKey=null,memo='',rq=0,headPending=false,ctl=null,orig='',busy=false;
+const me=()=>sess?.mid||null;
+const nome=id=>S.members[id]?.name||'Alguém';
+const joined=()=>!!(me()&&S.members[me()]);
+const ready=()=>S.ok.m&&S.ok.c;
+const isAdmin=()=>joined()&&S.config?.admin===me();
+const semAdmin=()=>joined()&&!S.members[S.config?.admin];
+const chip=st=>{const v=ST[st]||ST.nada;return `<span class="chip" style="--c:${v[1]}">${v[0]}</span>`};
+const SYS={comprado:()=>'Presente comprado.',caminho:()=>'Presente a caminho!',entregue:()=>'Presente marcado como entregue.',
+  nota:m=>'Info da entrega: '+m.text,recebido:m=>nome(m.to)+' confirmou que recebeu o presente!',revelado:m=>'O amigo secreto se revelou: é '+nome(m.uid)+'!'};
+
+function aviso(t){const g=$('#gate');g.dataset.v='aviso';g.innerHTML=`<p class="muted">${esc(t)}</p>`;g.hidden=false;$('#chat').hidden=true}
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{x.hidden=true},6000)}
+function confirmar(txt,ok){return new Promise(r=>{const d=$('#dlg');d.querySelector('p').textContent=txt;d.querySelector('[data-ok]').textContent=ok||'Confirmar';d.hidden=false;d.querySelector('[data-ok]').focus();
+  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.hidden=true;r(b.hasAttribute('data-ok'))}})}
+const erroTxt=err=>{const m=String(err?.code||'')+' '+String(err?.message||err);
+  if(/permission-denied|insufficient permissions/i.test(m))return 'Sem permissão no banco. Confira as regras do Firestore.';
+  if(/unavailable|offline|network/i.test(m))return 'Sem conexão. Confira a internet.';
+  return 'Não deu certo: '+String(err?.message||err)+'.'};
+
+// ---------- criptografia ----------
+async function kdf(senha,salt){const base=await subtle.importKey('raw',enc.encode(senha),'PBKDF2',false,['deriveKey']);
+  return subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function getPriv(){if(!privKey&&sess?.priv)privKey=await subtle.importKey('jwk',sess.priv,RSA,false,['decrypt']);return privKey}
+async function abrir(ct){return dec.decode(await subtle.decrypt(RSA,await getPriv(),unb64(ct)))}
+async function fechar(pubStr,texto){const k=await subtle.importKey('jwk',JSON.parse(pubStr),RSA,false,['encrypt']);return b64(await subtle.encrypt(RSA,k,enc.encode(texto)))}
+function salvarSess(s){sess=s;ls.set('sess',s);privKey=null;memo='';render()}
+
+// ---------- mensagens / estado ----------
+function threadMsgs(tab){
+  if(tab==='alvo')return S.alvo?S.msgs.filter(m=>m.to===S.alvo):[];
+  if(tab==='amigo')return S.msgs.filter(m=>m.to===me());
+  return S.msgs.filter(m=>m.to==='mural');
+}
+const isMine=(m,tab)=>tab==='alvo'?m.side==='santa':tab==='amigo'?m.side==='me':S.mine.has(m.id);
+const unread=tab=>threadMsgs(tab).filter(m=>m.t>(S.seen[tab]||0)&&!isMine(m,tab)).length;
+
+async function resolveAlvo(){
+  const c=S.config,m=S.members[me()];
+  if(!c?.mode||!m){S.alvo=null;S.alvoErr='';memo='';return}
+  const ct=c.mode==='manual'?m.alvo:(c.drawn&&c.cipher?.[me()]);
+  if(!ct){S.alvo=null;S.alvoErr='';memo='';return}
+  if(memo===ct)return;
+  try{S.alvo=await abrir(ct);S.alvoErr='';memo=ct}
+  catch(e){S.alvo=null;S.alvoErr='Não consegui abrir seu envelope do sorteio. Peça para o organizador refazer o sorteio.'}
+}
+function render(){const n=++rq;resolveAlvo().then(()=>{if(n===rq)paint()})}
+function paint(){
+  if(!ready())return;
+  renderGate();renderBoard();renderAdmin();
+  $('#me').hidden=!joined();if(joined())$('#meName').textContent=nome(me());
+  if(!joined())return;
+  renderTabs();renderHead();renderList();renderComposer();
+}
+
+function renderGate(){
+  const g=$('#gate'),c=$('#chat');
+  if(joined()){g.hidden=true;c.hidden=false;return}
+  c.hidden=true;g.hidden=false;
+  const ms=Object.values(S.members).sort((a,b)=>a.name.localeCompare(b.name));
+  if(!ms.length)S.gmode='novo';
+  const key='join-'+S.gmode+'-'+ms.map(m=>m.mid).join(',');
+  if(g.dataset.v!==key){
+    const lembra=g.querySelector('#jn')?.value||'';
+    g.dataset.v=key;
+    g.innerHTML=`<h2>Quem é você?</h2>
+      ${ms.length?`<div class="seg"><button type="button" data-gm="novo" aria-pressed="${S.gmode==='novo'}">Primeira vez</button><button type="button" data-gm="volta" aria-pressed="${S.gmode==='volta'}">Já entrei antes</button></div>`:''}
+      ${S.gmode==='novo'?`<p class="muted">Use o nome que a turma conhece e crie uma senha só para isso (mínimo 6 caracteres). Ela abre seu envelope do sorteio e deixa você entrar de outro celular. Não dá para recuperar.</p>
+      <form id="join" class="col"><input id="jn" maxlength="24" placeholder="Seu nome ou apelido" autocomplete="nickname" required aria-label="Seu nome" value="${esc(lembra)}">
+      <input id="js" type="password" minlength="6" placeholder="Crie uma senha" autocomplete="new-password" required aria-label="Senha"><button class="btn">Entrar</button></form>`
+      :`<p class="muted">Escolha seu nome e digite a senha que você criou.</p>
+      <form id="login" class="col"><select id="ln" required aria-label="Seu nome"><option value="">Escolha seu nome…</option>${ms.map(m=>`<option value="${esc(m.mid)}">${esc(m.name)}</option>`).join('')}</select>
+      <input id="ls" type="password" placeholder="Sua senha" autocomplete="current-password" required aria-label="Senha"><button class="btn">Entrar</button></form>`}
+      <p id="jerr" class="err" style="margin:0"></p><p class="muted small">${ms.length?`Já entraram (${ms.length} de ${ESPERADO}): ${esc(ms.map(m=>m.name).join(', '))}`:'Você é o primeiro a chegar e vai ser o organizador.'}</p>`;
+  }
+}
+
+function renderTabs(){
+  $('#tabs').innerHTML=TABS.map(([k,l])=>{const u=k===S.tab?0:unread(k);
+    return `<button role="tab" data-tab="${k}" aria-selected="${k===S.tab}">${l}${u?`<span class="badge">${u}</span>`:''}</button>`}).join('');
+}
+
+function renderHead(){
+  const H=$('#head'),tab=S.tab,c=S.config,n=Object.keys(S.members).length;
+  if(H.contains(document.activeElement)&&document.activeElement.matches('input,select,textarea')){headPending=true;return}
+  headPending=false;let h='';
+  if(tab==='alvo'&&S.alvo){
+    const nm=esc(nome(S.alvo)),g=S.gifts[S.alvo]||{status:'nada',nota:''};
+    h=`<h2>Você tirou ${nm}</h2><p>Aqui você é o Amigo secreto: ${nm} vê suas mensagens, mas não quem você é.${c?.mode==='manual'?' <button class="link" data-act="trocarAlvo">Trocar</button>':''}</p>
+    <details class="gift"${S.giftOpen?' open':''}><summary>Entrega do presente: ${chip(g.status)}</summary>
+      <div class="steps">${['comprado','caminho','entregue'].map(k=>`<button class="step" data-st="${k}" aria-pressed="${g.status===k}">${ST[k][0]}</button>`).join('')}</div>
+      <form id="giftf" class="row"><input id="gnote" maxlength="200" placeholder="Código de rastreio, link ou recado (opcional)" value="${esc(g.nota||'')}" aria-label="Informação da entrega"><button class="btn ghost">Enviar info</button></form>
+      ${g.by?'<p class="muted small" style="margin:8px 0 0">Você já se revelou.</p>':'<button class="link" data-act="revelar">Revelar que sou eu</button>'}
+    </details>`;
+  }else if(tab==='alvo'){
+    if(S.alvoErr)h=`<h2>Ops, envelope travado</h2><p>${esc(S.alvoErr)}</p>`;
+    else if(!c?.mode)h=`<h2>Ainda não tem sorteio</h2><p>${isAdmin()?'Escolha como vai ser o sorteio no painel Organização.':'Esperando o organizador escolher como vai ser o sorteio.'}</p>`;
+    else if(c.mode==='manual'){
+      const op=Object.values(S.members).filter(m=>m.mid!==me()).sort((a,b)=>a.name.localeCompare(b.name));
+      h=`<h2>Quem você tirou?</h2><p>Fica guardado criptografado com a sua senha. Os outros não veem.</p>
+      <form id="pick" class="row" style="margin-top:10px"><select id="psel" aria-label="Quem você tirou"><option value="">Escolha…</option>${op.map(m=>`<option value="${esc(m.mid)}">${esc(m.name)}</option>`).join('')}</select><button class="btn">Confirmar</button></form>
+      ${n<ESPERADO?`<p class="muted small" style="margin:8px 0 0">Não achou o nome? A pessoa precisa entrar na página primeiro (${n} de ${ESPERADO}).</p>`:''}`;
+    }else if(!c.drawn)h=`<h2>Sorteio ainda não foi feito</h2><p>${n} de ${ESPERADO} já entraram. Quando todos estiverem aqui, o organizador sorteia e cada um descobre quem tirou só aqui, em segredo.</p>`;
+    else h=`<h2>Você entrou depois do sorteio</h2><p>Peça para o organizador refazer o sorteio para te incluir.</p>`;
+  }else if(tab==='amigo'){
+    const g=S.gifts[me()];
+    h=`<h2>Seu amigo secreto</h2><p>Ele sabe que é você; você não sabe quem é ele. Pergunte, dê dicas ou combine a entrega.</p>
+    <div class="gstat">Seu presente: ${chip(g?.status||'nada')}${g?.nota?`<span>${linkify(esc(g.nota))}</span>`:''}${g?.by?`<span>De: <b>${esc(nome(g.by))}</b></span>`:''}
+    ${g&&['comprado','caminho','entregue'].includes(g.status)?'<button class="btn small" data-act="recebi">Recebi!</button>':''}</div>`;
+  }else h=`<h2>Mural da turma</h2><p>Tudo aqui é anônimo e todo mundo vê. Bom para perguntas gerais, como tamanhos, gostos e prazos.</p>`;
+  H.innerHTML=h;
+}
+
+function renderList(){
+  const L=$('#list'),tab=S.tab,ms=threadMsgs(tab);
+  const near=L.scrollHeight-L.scrollTop-L.clientHeight<90;
+  if(!ms.length){
+    const e={alvo:S.alvo?`Ninguém falou ainda. Mande um oi anônimo para ${nome(S.alvo)} ou pergunte do que a pessoa gosta.`:'Assim que você souber quem tirou, a conversa aparece aqui.',
+      amigo:'Seu amigo secreto ainda não escreveu. Você pode começar: conte do que gosta ou deixe uma dica.',
+      mural:'Nada no mural ainda. Pergunte algo para a turma; ninguém vai saber que foi você.'}[tab];
+    L.innerHTML=`<p class="empty">${esc(e)}</p>`;
+  }else L.innerHTML=ms.map(m=>{
+    if(m.sys)return `<div class="msg sys">${linkify(esc((SYS[m.sys]||(()=>''))(m)))}<time>${hora(m.t)}</time></div>`;
+    const mine=isMine(m,tab);
+    const who=mine?(tab==='amigo'?'Você':'Você (anônimo)'):tab==='alvo'?nome(S.alvo):tab==='amigo'?'Amigo secreto':'Anônimo';
+    return `<div class="msg${mine?' mine':''}"><small>${esc(who)} · ${hora(m.t)}</small>${linkify(esc(m.text))}</div>`;
+  }).join('');
+  if(near||L.dataset.tab!==tab)L.scrollTop=L.scrollHeight;
+  L.dataset.tab=tab;
+  const last=ms.length?ms[ms.length-1].t:0;
+  if(last>(S.seen[tab]||0)){S.seen[tab]=last;ls.set('seen',S.seen)}
+}
+
+const canStd=()=>!iaOff&&S.tab!=='amigo';
+const useStd=()=>canStd()&&$('#std').checked;
+function renderComposer(){
+  const t=$('#txt'),dis=S.tab==='alvo'&&!S.alvo;
+  t.disabled=$('#send').disabled=dis;
+  $('#stdl').hidden=!canStd()||dis;
+  $('#send').textContent=useStd()?'Padronizar':'Enviar';
+  t.placeholder=S.tab==='alvo'?(S.alvo?`Mensagem anônima para ${nome(S.alvo)}`:'Espere o sorteio para conversar'):S.tab==='amigo'?'Mensagem para o seu amigo secreto':'Recado anônimo para a turma';
+}
+
+function renderBoard(){
+  const ms=Object.values(S.members).sort((a,b)=>a.t-b.t);
+  $('#board').innerHTML=ms.length?ms.map(m=>{const g=S.gifts[m.mid];
+    return `<li><span class="nm">${esc(m.name)}${m.mid===me()?' <em>(você)</em>':''}</span>${chip(g?.status||'nada')}${g?.by?`<span class="muted small" style="flex-basis:100%">presente de ${esc(nome(g.by))}</span>`:''}</li>`}).join('')
+    :'<li class="muted">Ninguém entrou ainda.</li>';
+  $('#count').textContent=`${ms.length} de ${ESPERADO} participantes. Quem deu o presente fica em segredo.`;
+}
+
+function renderAdmin(){
+  const A=$('#admin'),show=isAdmin()||semAdmin();A.hidden=!show;if(!show)return;
+  if(!isAdmin()){$('#adm').innerHTML='<p>Ninguém está organizando agora.</p><button class="btn ghost" data-act="assumir">Assumir a organização</button>';return}
+  const c=S.config,ms=Object.values(S.members),n=ms.length;let h='';
+  if(!c?.mode)h=`<p>Como vai ser o sorteio?</p><div class="col"><button class="btn" data-act="modeApp">Sortear aqui no app</button><button class="btn ghost" data-act="modeManual">Já sorteamos fora</button></div>`;
+  else if(c.mode==='manual')h=`<p>Sorteio feito fora: cada um informa quem tirou na aba “Quem eu tirei”, criptografado com a própria senha.</p><button class="link" data-act="modeApp">Mudar para sorteio no app</button>`;
+  else if(!c.drawn)h=`<p><b>${n} de ${ESPERADO}</b> já entraram. Sorteie quando todos estiverem aqui. Ninguém, nem você, vê o resultado dos outros.</p>
+    <div class="col"><button class="btn" data-act="sortear"${n<3?' disabled':''}>Sortear agora</button><button class="link" data-act="modeManual">Já sorteamos fora</button></div>`;
+  else{const fora=ms.filter(m=>!c.cipher?.[m.mid]).map(m=>m.name);
+    h=`<p>Sorteio feito em ${hora(c.t)} com ${Number(c.n)||0} pessoas.${fora.length?` Entraram depois: ${esc(fora.join(', '))}.`:''}</p><button class="btn ghost" data-act="refazer">Refazer sorteio</button>`}
+  const others=ms.filter(m=>m.mid!==me());
+  if(others.length)h+=`<details style="margin-top:8px"><summary>Tirar alguém da lista</summary>${others.map(m=>`<div><button class="link" data-act="rm" data-uid="${esc(m.mid)}">Tirar ${esc(m.name)}</button></div>`).join('')}</details>`;
+  $('#adm').innerHTML=h;
+}
+
+// ---------- ações ----------
+const salvarCfg=p=>setDoc(doc(db,'config','main'),{admin:p.admin??S.config?.admin??me(),mode:p.mode??null,drawn:!!p.drawn,cipher:p.cipher||{},n:p.n||0,t:Date.now()});
+
+async function criar(n,senha){
+  n=limpa(n);
+  if(!n)throw new Error('escreva um nome');
+  if(Object.values(S.members).some(m=>m.name.toLowerCase()===n.toLowerCase()))throw new Error('já tem alguém com esse nome. Se for você, use “Já entrei antes”');
+  if(senha.length<6)throw new Error('a senha precisa ter pelo menos 6 caracteres');
+  const kp=await subtle.generateKey({...RSA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);
+  const privJ=await subtle.exportKey('jwk',kp.privateKey),pub=JSON.stringify(await subtle.exportKey('jwk',kp.publicKey));
+  const salt=rnd(16),iv=rnd(12),ct=await subtle.encrypt({name:'AES-GCM',iv},await kdf(senha,salt),enc.encode(JSON.stringify(privJ)));
+  const mid=rid();
+  await setDoc(doc(db,'members',mid),{mid,name:n,pub,wrap:{salt:b64(salt),iv:b64(iv),ct:b64(ct)},alvo:'',t:Date.now()});
+  salvarSess({mid,priv:privJ});
+  runTransaction(db,async tx=>{const ref=doc(db,'config','main');const s=await tx.get(ref);if(!s.exists())tx.set(ref,{admin:mid,mode:null,drawn:false,cipher:{},n:0,t:Date.now()})}).catch(()=>{});
+}
+async function voltar(mid,senha){
+  const m=S.members[mid];if(!m)throw new Error('escolha seu nome');
+  let privJ;
+  try{const w=m.wrap;privJ=JSON.parse(dec.decode(await subtle.decrypt({name:'AES-GCM',iv:unb64(w.iv)},await kdf(senha,unb64(w.salt)),unb64(w.ct))))}
+  catch(e){throw new Error('senha errada')}
+  salvarSess({mid,priv:privJ});
+}
+
+async function sortear(){
+  const ids=Object.values(S.members).sort((a,b)=>a.t-b.t).map(m=>m.mid);
+  if(ids.length<3)throw new Error('precisa de pelo menos 3 pessoas');
+  const a=ids.slice(),r=new Uint32Array(1);
+  for(let i=a.length-1;i>0;i--){crypto.getRandomValues(r);const j=Math.floor(r[0]/2**32*i);[a[i],a[j]]=[a[j],a[i]]}
+  const cipher={};
+  for(let k=0;k<ids.length;k++)cipher[ids[k]]=await fechar(S.members[ids[k]].pub,a[k]);
+  await salvarCfg({mode:'app',drawn:true,cipher,n:ids.length});
+  toast('Sorteio feito! Cada um já pode ver quem tirou.');
+}
+
+async function enviar(text){
+  text=text.trim().slice(0,1000);if(!text)return;
+  const tab=S.tab,to=tab==='alvo'?S.alvo:tab==='amigo'?me():'mural';if(!to)return;
+  const id=rid();
+  if(tab==='mural'){S.mine.add(id);ls.set('mine',[...S.mine].slice(-300))}
+  await setDoc(doc(db,'msgs',id),{id,to,side:tab==='alvo'?'santa':tab==='amigo'?'me':'anon',text,t:Date.now()});
+}
+
+async function setGift(side,patch,sys,extra){
+  const to=side==='santa'?S.alvo:me();if(!to)return;
+  const cur=S.gifts[to]||{};
+  await setDoc(doc(db,'gifts',to),{status:cur.status||'nada',nota:cur.nota||'',by:cur.by||'',...patch,to,t:Date.now()});
+  if(sys){const id=rid();await setDoc(doc(db,'msgs',id),{id,to,side,sys,text:'',...(extra||{}),t:Date.now()})}
+}
+
+// ---------- IA: padronização ----------
+function closePrev(){ctl=null;$('#prev').hidden=true}
+function prevBusy(on){$('#ptxt').readOnly=on;$('#pretry').disabled=$('#psend').disabled=on}
+async function padronizar(anterior){
+  const pt=$('#ptxt'),st=$('#pst'),my=ctl={};
+  $('#prev').hidden=false;pt.value='';pt.placeholder='Reescrevendo…';st.textContent='Reescrevendo em tom neutro…';prevBusy(true);
+  const ctx=S.tab==='alvo'?`uma mensagem anônima que um amigo secreto vai mandar para ${nome(S.alvo)}`:'um recado anônimo no mural de um grupo de amigo secreto';
+  const prompt=`Você padroniza mensagens de um amigo secreto entre amigos, para que ninguém reconheça quem escreveu pelo jeito de escrever.
+Reescreva ${ctx}.
+Regras:
+- Português do Brasil, tom amigável e neutro, frases simples e completas, ortografia e pontuação corretas.
+- Mantenha exatamente o sentido, as perguntas e os detalhes concretos (tamanhos, cores, prazos, links, códigos de rastreio). Não invente nada, não responda à mensagem e não acrescente saudação ou despedida que não existam.
+- Tire as marcas pessoais: gírias, abreviações (vc, tbm, pq), risadas (kkk, rsrs), emojis, regionalismos, bordões, erros de digitação, excesso de pontuação e de maiúsculas.
+- Nunca deixe nome, apelido, pista ou assinatura de quem escreve. Se o texto entregar o autor sem querer (por exemplo "aqui é o João"), retire essa parte.
+- Tamanho parecido com o original.${anterior?`\n- Use palavras e estrutura diferentes desta versão anterior: """${anterior}"""`:''}
+Responda só com a mensagem reescrita, sem aspas e sem comentários.
+
+Mensagem original:
+"""${orig}"""`;
+  try{
+    if(!model)model=getGenerativeModel(getAI(app,{backend:new GoogleAIBackend()}),{model:MODELO_IA});
+    const r=await model.generateContentStream(prompt);
+    let out='';
+    for await(const ch of r.stream){if(my!==ctl)return;out+=ch.text();pt.value=out}
+    if(my!==ctl)return;
+    pt.value=out.trim().replace(/^["“”']+|["“”']+$/g,'')||orig;
+    st.textContent='Edite se quiser. É exatamente isso que vai ser enviado.';
+  }catch(err){
+    if(my!==ctl)return;
+    const m=String(err?.code||'')+' '+String(err?.message||err);
+    pt.value=pt.value||orig;
+    if(/429|quota|exhausted|rate/i.test(m))st.textContent='O limite grátis da IA estourou por agora. Espere um minuto, ou edite e envie você mesmo.';
+    else if(/api-not-enabled|not been used|disabled|403|PERMISSION_DENIED|not found|404/i.test(m)){st.textContent='A IA não está ativada no Firebase. Edite e envie você mesmo.';iaOff=true;renderComposer()}
+    else st.textContent='A IA não respondeu. Tente de novo, ou edite e envie você mesmo.';
+    console.warn('IA:',err);
+  }
+  pt.placeholder='';prevBusy(false);
+}
+
+// ---------- eventos ----------
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;
+  try{
+    if(f.id==='join'||f.id==='login'){
+      if(busy)return;busy=true;const er=$('#jerr');er.textContent='Entrando…';
+      try{f.id==='join'?await criar($('#jn').value,$('#js').value):await voltar($('#ln').value,$('#ls').value)}
+      catch(err){er.textContent=err?.code?erroTxt(err):'Ops: '+(err?.message||err)+'.'}
+      finally{busy=false}
+      return;
+    }
+    if(f.id==='renf'){const n=limpa(f.querySelector('input').value);if(!n)return;
+      if(Object.values(S.members).some(m=>m.mid!==me()&&m.name.toLowerCase()===n.toLowerCase()))return toast('Já tem alguém com esse nome.');
+      await setDoc(doc(db,'members',me()),{name:n},{merge:true});f.reset();f.closest('details').open=false;toast('Nome atualizado.')}
+    if(f.id==='compose'){const t=$('#txt'),v=t.value;if(!v.trim())return;
+      if(useStd()){orig=v.trim().slice(0,1000);await padronizar();return}
+      t.value='';t.style.height='';try{await enviar(v)}catch(err){t.value=v;throw err}}
+    if(f.id==='pick'){const u=$('#psel').value;if(u){$('#psel').blur();await setDoc(doc(db,'members',me()),{alvo:await fechar(S.members[me()].pub,u)},{merge:true})}}
+    if(f.id==='giftf'){const v=$('#gnote').value.trim().slice(0,200);$('#gnote').blur();await setGift('santa',{nota:v},v?'nota':null,{text:v});toast('Info da entrega enviada.')}
+  }catch(err){toast(erroTxt(err))}
+});
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-tab],[data-act],[data-st],[data-gm]');if(!b)return;
+  if(b.dataset.gm){S.gmode=b.dataset.gm;renderGate();return}
+  if(b.dataset.tab){closePrev();S.tab=b.dataset.tab;ls.set('tab',S.tab);paint();$('#txt').disabled||$('#txt').focus({preventScroll:true});return}
+  const a=b.dataset.act,uid=b.dataset.uid;
+  try{
+    if(b.dataset.st){const k=b.dataset.st;if((S.gifts[S.alvo]?.status)!==k)await setGift('santa',{status:k},k)}
+    else if(a==='modeApp')await salvarCfg({mode:'app'});
+    else if(a==='modeManual')await salvarCfg({mode:'manual'});
+    else if(a==='assumir')await salvarCfg({admin:me(),mode:S.config?.mode,drawn:S.config?.drawn,cipher:S.config?.cipher,n:S.config?.n});
+    else if(a==='sortear'){b.disabled=true;await sortear()}
+    else if(a==='refazer'){if(await confirmar('Refazer o sorteio? Todo mundo recebe um novo amigo secreto. As conversas antigas continuam aparecendo.','Refazer'))await sortear()}
+    else if(a==='rm'){if(await confirmar(`Tirar ${nome(uid)} do amigo secreto?`,'Tirar'))await deleteDoc(doc(db,'members',uid))}
+    else if(a==='recebi')await setGift('me',{status:'recebido'},'recebido');
+    else if(a==='revelar'){if(await confirmar(`Revelar para ${nome(S.alvo)} que você é o amigo secreto?`,'Revelar'))await setGift('santa',{by:me()},'revelado',{uid:me()})}
+    else if(a==='trocarAlvo')await setDoc(doc(db,'members',me()),{alvo:''},{merge:true});
+    else if(a==='sair'){if(await confirmar('Sair deste aparelho? Para voltar, use seu nome e sua senha.','Sair')){closePrev();ls.set('sess',null);sess=null;privKey=null;memo='';$('#gate').dataset.v='';render()}}
+    else if(a==='retry')await padronizar($('#ptxt').value);
+    else if(a==='cancelPrev'){closePrev();$('#txt').focus()}
+    else if(a==='sendPrev'){const v=$('#ptxt').value;if(!v.trim())return;b.disabled=true;await enviar(v);
+      const t=$('#txt');t.value='';t.style.height='';closePrev();b.disabled=false}
+  }catch(err){toast(erroTxt(err));b.disabled=false}
+});
+
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('gift'))S.giftOpen=e.target.open},true);
+$('#head').addEventListener('focusout',e=>{if(headPending&&!$('#head').contains(e.relatedTarget))setTimeout(renderHead,0)});
+$('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#compose').requestSubmit()}});
+$('#txt').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight+3,140)+'px'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden)$('#dlg [data-no]').click()});
+$('#std').checked=ls.get('std',true);
+$('#std').addEventListener('change',e=>{ls.set('std',e.target.checked);if(!e.target.checked)closePrev();renderComposer()});
+
+// ---------- início ----------
+async function init(){
+  if(!subtle)return aviso('Este navegador não tem criptografia disponível. Abra pelo link https em um navegador atualizado.');
+  if(firebaseConfig.apiKey.startsWith('COLE'))return aviso('Falta colar o firebaseConfig no código (topo do script).');
+  try{
+    app=initializeApp(firebaseConfig);
+    try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('App Check:',e)}
+    db=getFirestore(app);
+    await signInAnonymously(getAuth(app));
+  }catch(err){
+    const m=String(err?.code||err?.message||err);
+    return aviso(/operation-not-allowed|admin-restricted/.test(m)?'O login anônimo está desligado. No Firebase: Authentication › Método de login › Anônimo › Ativar.'
+      :/unauthorized-domain/.test(m)?'Este site não está autorizado. No Firebase: Authentication › Configurações › Domínios autorizados › adicione o endereço do site.'
+      :'Não consegui conectar ao Firebase: '+m);
+  }
+  const fail=err=>aviso(/permission/i.test(String(err?.code))?'O banco recusou o acesso. Confira as regras do Firestore.':'Erro no banco: '+(err?.message||err));
+  onSnapshot(collection(db,'members'),s=>{S.members={};s.forEach(d=>{const v=d.data();if(v?.mid&&v.name)S.members[v.mid]=v});S.ok.m=true;render()},fail);
+  onSnapshot(doc(db,'config','main'),s=>{S.config=s.exists()?s.data():null;S.ok.c=true;render()},fail);
+  onSnapshot(collection(db,'gifts'),s=>{S.gifts={};s.forEach(d=>{const v=d.data();if(v?.to)S.gifts[v.to]=v});if(ready()){renderBoard();if(joined())renderHead()}},fail);
+  onSnapshot(query(collection(db,'msgs'),orderBy('t')),s=>{S.msgs=s.docs.map(d=>d.data()).filter(v=>v?.to&&typeof v.t==='number');if(ready()&&joined()){renderList();renderTabs()}},fail);
+}
+init();
+</script>
+</body>
+</html>
